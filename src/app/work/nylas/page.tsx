@@ -198,7 +198,7 @@ export default function NylasPage() {
           </section>
 
           <div style={{ overflow: "hidden", margin: "40px 0" }}>
-            <img src="/new-sandbox-experience.png" alt="New Sandbox Experience" style={{ width: "100%", height: "auto", display: "block" }} />
+            <img src="/New and Old.png" alt="New and Old Dashboard Comparison" style={{ width: "100%", height: "auto", display: "block" }} />
           </div>
 
           <Divider />
