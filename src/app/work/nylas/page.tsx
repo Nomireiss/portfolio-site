@@ -168,7 +168,7 @@ export default function NylasPage() {
 
           {/* ── HERO IMAGE ───────────────────────────────────── */}
           <div style={{ marginBottom: "72px", overflow: "hidden" }}>
-            <img src="/Nylas Hero.png" alt="Nylas Platform Hero Shot" style={{ width: "100%", height: "auto", display: "block" }} />
+            <img src="/Group 10122997.png" alt="Nylas Platform Hero Shot" style={{ width: "100%", height: "auto", display: "block" }} />
           </div>
 
           {/* ── THE PROBLEM ──────────────────────────────────── */}
