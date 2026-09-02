@@ -3,8 +3,8 @@ import "./globals.css";
 import CommandPalette from "@/components/CommandPalette";
 
 export const metadata: Metadata = {
-  title: "Portfolio — Designer & Strategist",
-  description: "A luxury, editorial portfolio showcasing information architecture, visual interaction, and product strategy work.",
+  title: "Nomi Reiss — Senior Product Designer",
+  description: "Senior Product Designer working with product teams to untangle complex problems and design solutions that feel considered.",
 };
 
 export default function RootLayout({
