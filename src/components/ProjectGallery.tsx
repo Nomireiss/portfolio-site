@@ -5,9 +5,9 @@ import { useRouter } from "next/navigation";
 const INTER = "Inter, sans-serif";
 
 const projects = [
-  { title: "Nylas", descriptor: "Developer infrastructure, scaled", image: "/MacBook Pro 16-inch Space Black on the Dark.png", href: "/work/nylas" },
-  { title: "SeeTree", descriptor: "Agricultural IoT across eight industries", image: "/Untitled design - 2026-04-20T001356.456.png", href: "/work/seetree" },
-  { title: "MyTzedakah", descriptor: "Consumer fintech, end-to-end", image: "/MTF Card.png", href: "/work/mytzedakah" },
+  { title: "Nylas", descriptor: "Developer infrastructure · +104% YoY subscriptions", image: "/MacBook Pro 16-inch Space Black on the Dark.png", href: "/work/nylas" },
+  { title: "SeeTree", descriptor: "Agricultural IoT · adopted across six of eight new sectors", image: "/Untitled design - 2026-04-20T001356.456.png", href: "/work/seetree" },
+  { title: "MyTzedakah", descriptor: "Consumer fintech · consumer app + B2B white-label platform", image: "/MTF Card.png", href: "/work/mytzedakah" },
 ];
 
 export default function ProjectGallery() {

@@ -263,10 +263,30 @@ export default function NylasPage() {
               I partnered with Engineering and Product to define reusable patterns that make complex features easier to explore, configure, and implement, accelerating time-to-value and supporting our PLG motion.
             </p>
             <p style={{ fontFamily: INTER, fontSize: "1rem", lineHeight: 1.75, color: "#2A2326", margin: "0 0 12px", fontWeight: 600 }}>
-              Impact (since launch on Oct 28):
+              Impact:
             </p>
-            <BulletItem label="Notetaker Explorer:">488 unique users.</BulletItem>
-            <BulletItem label="Scheduler Explorer:">513 unique users.</BulletItem>
+            <p style={{ fontFamily: INTER, fontSize: "1.05rem", lineHeight: 1.8, color: "#2A2326", margin: "0 0 28px" }}>
+              Each Explorer reached roughly 500 unique users in its first months live.
+            </p>
+
+            {/* ── What I tried first — and rejected ─────────── */}
+            <Divider />
+            <SectionHeading>
+              What I tried first —<br />
+              <span style={{ fontWeight: 800 }}>and rejected.</span>
+            </SectionHeading>
+            <p style={{ fontFamily: INTER, fontSize: "1.05rem", lineHeight: 1.8, color: "#2A2326", margin: "0 0 28px" }}>
+              The Explorers weren&rsquo;t the first answer. The first thing I shipped was honestly a baby step: condensing the Quickstart guides to pull the setup steps above the fold. It wasn&rsquo;t the solution — but it was real improvement, live in weeks, while I kept working on the bigger one.
+            </p>
+            <p style={{ fontFamily: INTER, fontSize: "1.05rem", lineHeight: 1.8, color: "#2A2326", margin: "0 0 28px" }}>
+              Then I explored a guided setup wizard — including a version where users described their goal and got a custom-built guide. More helpful on the surface, but it failed the test that became the bar for everything after: <em style={{ fontStyle: "italic" }}>how fast can a user feel the product working?</em> It still routed people through documentation. I killed it.
+            </p>
+            <p style={{ fontFamily: INTER, fontSize: "1.05rem", lineHeight: 1.8, color: "#2A2326", margin: "0 0 28px" }}>
+              That test is what led to the Explorers: don&rsquo;t explain the product — let users experience it, live, with their own data, in their first session.
+            </p>
+
+            {/* Placeholder: exploration frames to be added later */}
+            <ImagePlaceholder label="Exploration frames — image to be added" />
           </section>
 
           <div style={{ overflow: "hidden", margin: "40px 0" }}>
@@ -352,6 +372,29 @@ export default function NylasPage() {
               </div>
             ))}
           </div>
+
+          <Divider />
+
+          {/* ── WHAT THE DATA ACTUALLY SAID ─────────────────── */}
+          <section style={{ maxWidth: "960px" }}>
+            <SectionHeading>
+              What the data<br />
+              <span style={{ fontWeight: 800 }}>actually said.</span>
+            </SectionHeading>
+            <p style={{ fontFamily: INTER, fontSize: "1.05rem", lineHeight: 1.8, color: "#2A2326", margin: "0 0 28px" }}>
+              The results were strong — users who engaged with the Explorers activated at roughly 3x the rate of everyone else, with activation climbing the more they interacted, and subscribers who&rsquo;d used them churned about 25% less.
+            </p>
+            <p style={{ fontFamily: INTER, fontSize: "1.05rem", lineHeight: 1.8, color: "#2A2326", margin: "0 0 28px" }}>
+              But my conversion hypothesis kind of fell apart when I dug into the data. I&rsquo;d assumed the Explorers were driving subscriptions: try the product, feel it work, subscribe. When I looked at the sequencing, most usage was happening <em style={{ fontStyle: "italic" }}>after</em> people subscribed — not before. My first reaction was disappointment. My second was that this was the real finding: paying customers were seeking these tools out on product pages, while a brand-new user, three minutes into the Sandbox, never found them at all.
+            </p>
+            <p style={{ fontFamily: INTER, fontSize: "1.05rem", lineHeight: 1.8, color: "#2A2326", margin: "0 0 28px" }}>
+              The Explorers weren&rsquo;t underperforming. They were undiscovered.
+            </p>
+            <p style={{ fontFamily: INTER, fontSize: "1.05rem", lineHeight: 1.8, color: "#2A2326", margin: 0 }}>
+              <strong style={{ fontFamily: INTER, fontWeight: 600, color: "#2A2326" }}>Where it&rsquo;s going.</strong>{" "}
+              We&rsquo;re now moving the Explorers onto the overview page — the front door — so trying the product is the first thing a new user encounters. And this time we&rsquo;re shipping it measurably: event tracking defined for every product before launch, rolled out in stages by organization, so we can read the actual effect instead of a before/after off a growth curve that&rsquo;s already steep.
+            </p>
+          </section>
 
           <Divider />
 
