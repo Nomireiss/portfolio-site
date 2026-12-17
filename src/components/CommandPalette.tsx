@@ -3,9 +3,9 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 
-const MONA = '"Manrope", Inter, sans-serif';
+const MONA = "var(--font-display)";
 const MONO = "'JetBrains Mono', 'Courier New', monospace";
-const INTER = "Inter, sans-serif";
+const INTER = "var(--font-sans)";
 
 type ResultItem = {
   id: string;
@@ -198,7 +198,7 @@ export default function CommandPalette() {
       onClick={close}
       style={{
         position: "fixed", inset: 0, zIndex: 500,
-        backgroundColor: "rgba(42,35,38,0.45)",
+        backgroundColor: "rgba(28,28,28,0.45)",
         backdropFilter: "blur(4px)",
         WebkitBackdropFilter: "blur(4px)",
         display: "flex", alignItems: "flex-start", justifyContent: "center",
@@ -210,9 +210,9 @@ export default function CommandPalette() {
         style={{
           width: "100%", maxWidth: "560px", margin: "0 16px",
           backgroundColor: "#FFFFFF",
-          border: "1px solid #E5D9C5",
+          border: "1px solid #E3DFD7",
           borderRadius: "12px",
-          boxShadow: "0 24px 64px rgba(42,35,38,0.18), 0 4px 16px rgba(42,35,38,0.08)",
+          boxShadow: "0 24px 64px rgba(28,28,28,0.18), 0 4px 16px rgba(28,28,28,0.08)",
           overflow: "hidden",
         }}
       >
@@ -220,9 +220,9 @@ export default function CommandPalette() {
         <div style={{
           display: "flex", alignItems: "center", gap: "12px",
           padding: "16px 20px",
-          borderBottom: filtered.length > 0 ? "1px solid #ECE3D6" : "none",
+          borderBottom: filtered.length > 0 ? "1px solid #E3DFD7" : "none",
         }}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A6907E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6A64" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
             <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
           </svg>
           <input
@@ -233,12 +233,12 @@ export default function CommandPalette() {
             style={{
               flex: 1, border: "none", outline: "none", background: "transparent",
               fontFamily: MONA, fontSize: "1rem", fontWeight: 400,
-              color: "#2A2326", caretColor: "#4F6092",
+              color: "#1C1C1C", caretColor: "#1C1C1C",
             }}
           />
           <kbd style={{
-            fontFamily: MONO, fontSize: "10px", color: "#A6907E",
-            border: "1px solid #E5D9C5", borderRadius: "4px",
+            fontFamily: MONO, fontSize: "10px", color: "#6E6A64",
+            border: "1px solid #E3DFD7", borderRadius: "4px",
             padding: "2px 6px", flexShrink: 0,
           }}>
             ESC
@@ -253,7 +253,7 @@ export default function CommandPalette() {
                 <div style={{
                   fontFamily: INTER, fontSize: "10px", fontWeight: 600,
                   letterSpacing: "0.1em", textTransform: "uppercase",
-                  color: "#A6907E", padding: "8px 20px 4px",
+                  color: "#6E6A64", padding: "8px 20px 4px",
                 }}>
                   {category}
                 </div>
@@ -269,21 +269,21 @@ export default function CommandPalette() {
                       style={{
                         display: "flex", alignItems: "center", justifyContent: "space-between",
                         padding: "9px 20px",
-                        backgroundColor: isActive ? (item.isEasterEgg ? "#2A2326" : "#F1E8D8") : "transparent",
+                        backgroundColor: isActive ? (item.isEasterEgg ? "#1C1C1C" : "#F7F5F0") : "transparent",
                         cursor: item.isEasterEgg ? "default" : "pointer",
                         transition: "background-color 0.1s ease",
                       }}
                     >
                       <span style={{
                         fontFamily: MONO, fontSize: "13px",
-                        color: item.isEasterEgg ? (isActive ? "#4F6092" : "#8A7E72") : (isActive ? "#2A2326" : "#2A2326"),
+                        color: item.isEasterEgg ? (isActive ? "#1C1C1C" : "#6E6A64") : (isActive ? "#1C1C1C" : "#1C1C1C"),
                         fontStyle: item.isEasterEgg ? "italic" : "normal",
                       }}>
                         {item.label}
                       </span>
                       <span style={{
                         fontFamily: MONO, fontSize: "11px",
-                        color: item.isEasterEgg ? (isActive ? "#8A7E72" : "#A6907E") : (isActive ? "#8A7E72" : "#A6907E"),
+                        color: item.isEasterEgg ? (isActive ? "#6E6A64" : "#6E6A64") : (isActive ? "#6E6A64" : "#6E6A64"),
                         flexShrink: 0, marginLeft: "16px",
                       }}>
                         {item.hint}
@@ -300,7 +300,7 @@ export default function CommandPalette() {
         {filtered.length === 0 && query.trim() && (
           <div style={{
             padding: "32px 20px", textAlign: "center",
-            fontFamily: MONO, fontSize: "12px", color: "#A6907E",
+            fontFamily: MONO, fontSize: "12px", color: "#6E6A64",
           }}>
             No results for &ldquo;{query}&rdquo;
           </div>
@@ -308,7 +308,7 @@ export default function CommandPalette() {
 
         {/* Footer hint */}
         <div style={{
-          borderTop: "1px solid #ECE3D6",
+          borderTop: "1px solid #E3DFD7",
           padding: "10px 20px",
           display: "flex", gap: "16px", alignItems: "center",
         }}>
@@ -320,14 +320,14 @@ export default function CommandPalette() {
             <div key={label} style={{ display: "flex", alignItems: "center", gap: "4px" }}>
               {keys.map(k => (
                 <kbd key={k} style={{
-                  fontFamily: MONO, fontSize: "10px", color: "#A6907E",
-                  border: "1px solid #E5D9C5", borderRadius: "3px",
+                  fontFamily: MONO, fontSize: "10px", color: "#6E6A64",
+                  border: "1px solid #E3DFD7", borderRadius: "3px",
                   padding: "1px 5px",
                 }}>
                   {k}
                 </kbd>
               ))}
-              <span style={{ fontFamily: INTER, fontSize: "11px", color: "#A6907E" }}>
+              <span style={{ fontFamily: INTER, fontSize: "11px", color: "#6E6A64" }}>
                 {label}
               </span>
             </div>

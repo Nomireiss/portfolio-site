@@ -1,32 +1,31 @@
 "use client";
 
 import { useState, useRef } from "react";
-import Navigation from "@/components/Navigation";
 import Link from "next/link";
 import { ArrowLeft, Mail, CheckCircle } from "lucide-react";
 
 function LinkedinIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0 }}>
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" stroke="#A6907E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      <rect x="2" y="9" width="4" height="12" stroke="#A6907E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      <circle cx="4" cy="4" r="2" stroke="#A6907E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" stroke="#6E6A64" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <rect x="2" y="9" width="4" height="12" stroke="#6E6A64" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <circle cx="4" cy="4" r="2" stroke="#6E6A64" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
   );
 }
 import { sendContactEmail } from "./actions";
 
-const MONA = '"Manrope", Inter, sans-serif';
-const INTER = "Inter, sans-serif";
+const MONA = "var(--font-display)";
+const INTER = "var(--font-sans)";
 
 const inputStyle = {
   width: "100%",
   fontFamily: INTER,
   fontSize: "1rem",
   fontWeight: 400,
-  color: "#2A2326",
+  color: "#1C1C1C",
   backgroundColor: "#FFFFFF",
-  border: "1px solid #E5D9C5",
+  border: "1px solid #E3DFD7",
   borderRadius: "6px",
   padding: "14px 16px",
   outline: "none",
@@ -39,7 +38,7 @@ const labelStyle = {
   fontFamily: INTER,
   fontSize: "0.82rem",
   fontWeight: 500,
-  color: "#A6907E",
+  color: "#6E6A64",
   letterSpacing: "0.06em",
   textTransform: "uppercase" as const,
   display: "block",
@@ -68,18 +67,17 @@ export default function ContactPage() {
 
   return (
     <>
-      <Navigation forceColored />
 
-      <main style={{ backgroundColor: "#FBF8F3", minHeight: "100vh" }}>
+      <main style={{ backgroundColor: "#F7F5F0", minHeight: "100vh" }}>
         <div style={{ maxWidth: "1280px", margin: "0 auto", paddingLeft: pad, paddingRight: pad }}>
 
           {/* Back */}
           <div className="pt-8 pb-8 md:pt-10 md:pb-14">
             <Link
               href="/"
-              style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontFamily: INTER, fontSize: "0.85rem", fontWeight: 500, color: "#8A7E72", textDecoration: "none" }}
-              onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.color = "#2A2326")}
-              onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.color = "#8A7E72")}
+              style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontFamily: INTER, fontSize: "0.85rem", fontWeight: 500, color: "#6E6A64", textDecoration: "none" }}
+              onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.color = "#1C1C1C")}
+              onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.color = "#6E6A64")}
             >
               <ArrowLeft size={15} /> Home
             </Link>
@@ -88,8 +86,8 @@ export default function ContactPage() {
           {/* Header */}
           <header className="pb-8 md:pb-16">
             <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "28px" }}>
-              <div style={{ width: 5, height: 5, borderRadius: "50%", background: "#A6907E" }} />
-              <span style={{ fontFamily: MONA, fontSize: "0.78rem", fontWeight: 400, letterSpacing: "0.12em", color: "#A6907E", textTransform: "uppercase" }}>
+              <div style={{ width: 5, height: 5, borderRadius: "50%", background: "#6E6A64" }} />
+              <span style={{ fontFamily: MONA, fontSize: "0.78rem", fontWeight: 400, letterSpacing: "0.12em", color: "#6E6A64", textTransform: "uppercase" }}>
                 Contact
               </span>
             </div>
@@ -99,10 +97,10 @@ export default function ContactPage() {
               fontSize: "clamp(2.2rem, 4.2vw, 5.2rem)",
               lineHeight: 0.95,
               letterSpacing: "-0.03em",
-              color: "#2A2326",
+              color: "#1C1C1C",
               margin: 0,
             }}>
-              Get in touch<span style={{ color: "#4F6092" }}>.</span>
+              Get in touch<span style={{ color: "#1C1C1C" }}>.</span>
             </h1>
           </header>
 
@@ -113,17 +111,17 @@ export default function ContactPage() {
               {/* Form */}
               <div>
                 {status === "success" ? (
-                  <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "16px", padding: "40px", backgroundColor: "#FFFFFF", borderRadius: "10px", border: "1px solid #E5D9C5" }}>
-                    <CheckCircle size={32} color="#3DB96B" />
-                    <h2 style={{ fontFamily: MONA, fontWeight: 800, fontSize: "1.5rem", color: "#2A2326", margin: 0 }}>
+                  <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "16px", padding: "40px", backgroundColor: "#FFFFFF", borderRadius: "10px", border: "1px solid #E3DFD7" }}>
+                    <CheckCircle size={32} color="#1C1C1C" />
+                    <h2 style={{ fontFamily: MONA, fontWeight: 800, fontSize: "1.5rem", color: "#1C1C1C", margin: 0 }}>
                       Message sent.
                     </h2>
-                    <p style={{ fontFamily: INTER, fontSize: "1rem", color: "#2A2326", lineHeight: 1.7, margin: 0 }}>
-                      Thanks for reaching out — I&rsquo;ll get back to you shortly.
+                    <p style={{ fontFamily: INTER, fontSize: "1rem", color: "#1C1C1C", lineHeight: 1.7, margin: 0 }}>
+                      Thanks for reaching out. I&rsquo;ll get back to you shortly.
                     </p>
                     <button
                       onClick={() => setStatus("idle")}
-                      style={{ fontFamily: INTER, fontSize: "0.9rem", fontWeight: 500, color: "#4F6092", background: "none", border: "none", padding: 0, cursor: "pointer" }}
+                      style={{ fontFamily: INTER, fontSize: "0.9rem", fontWeight: 500, color: "#1C1C1C", background: "none", border: "none", padding: 0, cursor: "pointer" }}
                     >
                       Send another message
                     </button>
@@ -140,8 +138,8 @@ export default function ContactPage() {
                           required
                           placeholder="Your name"
                           style={inputStyle}
-                          onFocus={e => { e.target.style.borderColor = "#4F6092"; e.target.style.boxShadow = "0 0 0 3px rgba(79,96,146,0.18)"; }}
-                          onBlur={e => { e.target.style.borderColor = "#E5D9C5"; e.target.style.boxShadow = "none"; }}
+                          onFocus={e => { e.target.style.borderColor = "#1C1C1C"; e.target.style.boxShadow = "0 0 0 3px #E3DFD7"; }}
+                          onBlur={e => { e.target.style.borderColor = "#E3DFD7"; e.target.style.boxShadow = "none"; }}
                         />
                       </div>
                       <div>
@@ -153,8 +151,8 @@ export default function ContactPage() {
                           required
                           placeholder="your@email.com"
                           style={inputStyle}
-                          onFocus={e => { e.target.style.borderColor = "#4F6092"; e.target.style.boxShadow = "0 0 0 3px rgba(79,96,146,0.18)"; }}
-                          onBlur={e => { e.target.style.borderColor = "#E5D9C5"; e.target.style.boxShadow = "none"; }}
+                          onFocus={e => { e.target.style.borderColor = "#1C1C1C"; e.target.style.boxShadow = "0 0 0 3px #E3DFD7"; }}
+                          onBlur={e => { e.target.style.borderColor = "#E3DFD7"; e.target.style.boxShadow = "none"; }}
                         />
                       </div>
                     </div>
@@ -168,13 +166,13 @@ export default function ContactPage() {
                         rows={7}
                         placeholder="Tell me about your project..."
                         style={{ ...inputStyle, resize: "vertical", lineHeight: 1.7 }}
-                        onFocus={e => { e.target.style.borderColor = "#4F6092"; e.target.style.boxShadow = "0 0 0 3px rgba(79,96,146,0.18)"; }}
-                        onBlur={e => { e.target.style.borderColor = "#E5D9C5"; e.target.style.boxShadow = "none"; }}
+                        onFocus={e => { e.target.style.borderColor = "#1C1C1C"; e.target.style.boxShadow = "0 0 0 3px #E3DFD7"; }}
+                        onBlur={e => { e.target.style.borderColor = "#E3DFD7"; e.target.style.boxShadow = "none"; }}
                       />
                     </div>
 
                     {status === "error" && (
-                      <p style={{ fontFamily: INTER, fontSize: "0.9rem", color: "#E53E3E", margin: 0 }}>
+                      <p style={{ fontFamily: INTER, fontSize: "0.9rem", color: "#1C1C1C", margin: 0 }}>
                         {errorMsg}
                       </p>
                     )}
@@ -188,19 +186,19 @@ export default function ContactPage() {
                           alignItems: "center",
                           height: "48px",
                           padding: "0 28px",
-                          backgroundColor: status === "sending" ? "#5a5456" : "#2A2326",
+                          backgroundColor: status === "sending" ? "#6E6A64" : "#1C1C1C",
                           borderRadius: "9999px",
                           fontFamily: INTER,
                           fontSize: "0.95rem",
                           fontWeight: 500,
-                          color: "#FBF8F3",
+                          color: "#F7F5F0",
                           border: "none",
                           cursor: status === "sending" ? "not-allowed" : "pointer",
                           transition: "all 0.2s ease",
                           transform: "scale(1)",
                         }}
-                        onMouseEnter={e => { if (status !== "sending") { e.currentTarget.style.backgroundColor = "#3C4D7A"; e.currentTarget.style.transform = "scale(1.05)"; } }}
-                        onMouseLeave={e => { if (status !== "sending") { e.currentTarget.style.backgroundColor = "#2A2326"; e.currentTarget.style.transform = "scale(1)"; } }}
+                        onMouseEnter={e => { if (status !== "sending") { e.currentTarget.style.backgroundColor = "#1C1C1C"; e.currentTarget.style.transform = "scale(1.05)"; } }}
+                        onMouseLeave={e => { if (status !== "sending") { e.currentTarget.style.backgroundColor = "#1C1C1C"; e.currentTarget.style.transform = "scale(1)"; } }}
                       >
                         {status === "sending" ? "Sending…" : "Send message"}
                       </button>
@@ -211,18 +209,18 @@ export default function ContactPage() {
 
               {/* Sidebar */}
               <aside className="md:sticky md:top-[120px] pb-16 md:pb-0" style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
-                <div style={{ borderLeft: "2px solid #E5D9C5", paddingLeft: "16px", display: "flex", flexDirection: "column", gap: "20px" }}>
-                  <p style={{ fontFamily: INTER, fontSize: "0.82rem", fontWeight: 500, letterSpacing: "0.12em", color: "#A6907E", textTransform: "uppercase", margin: 0 }}>
+                <div style={{ borderLeft: "2px solid #E3DFD7", paddingLeft: "16px", display: "flex", flexDirection: "column", gap: "20px" }}>
+                  <p style={{ fontFamily: INTER, fontSize: "0.82rem", fontWeight: 500, letterSpacing: "0.12em", color: "#6E6A64", textTransform: "uppercase", margin: 0 }}>
                     Get in touch
                   </p>
 
                   <a
                     href="mailto:nomi.reiss@gmail.com"
-                    style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none", color: "#2A2326", transition: "color 0.2s ease" }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = "#4F6092")}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = "#2A2326")}
+                    style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none", color: "#1C1C1C", transition: "color 0.2s ease" }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "#1C1C1C")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "#1C1C1C")}
                   >
-                    <Mail size={16} style={{ flexShrink: 0, color: "#A6907E" }} />
+                    <Mail size={16} style={{ flexShrink: 0, color: "#6E6A64" }} />
                     <span style={{ fontFamily: INTER, fontSize: "0.95rem", fontWeight: 500 }}>
                       nomi.reiss@gmail.com
                     </span>
@@ -232,9 +230,9 @@ export default function ContactPage() {
                     href="https://www.linkedin.com/in/nomi-reiss-8a7a69b7"
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none", color: "#2A2326", transition: "color 0.2s ease" }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = "#4F6092")}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = "#2A2326")}
+                    style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none", color: "#1C1C1C", transition: "color 0.2s ease" }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "#1C1C1C")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "#1C1C1C")}
                   >
                     <LinkedinIcon />
                     <span style={{ fontFamily: INTER, fontSize: "0.95rem", fontWeight: 500 }}>

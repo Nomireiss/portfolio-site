@@ -1,47 +1,42 @@
-function LogoIcon() {
-  return (
-    <img src="/Nomi Logo.png" alt="Nomi" style={{ height: "64px", width: "auto" }} />
-  );
-}
+import LocalTime from "@/components/LocalTime";
 
-const navLinks = [
-  { label: "Home", href: "#" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+const contacts = [
+  { label: "Email", href: "mailto:nomi.reiss@gmail.com" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/nomi-reiss-8a7a69b7", external: true },
+  { label: "Read.cv", href: "https://read.cv/nomireiss", external: true },
 ];
 
 export default function Footer() {
   return (
-    <footer className="py-12 md:py-24" style={{ background: "linear-gradient(90deg, #DAD3E3 0%, #C2C8DF 52%, #A9B6D6 100%)", borderTop: "1px solid #ECE3D6" }}>
-      <div className="w-full max-w-[1280px] mx-auto px-6 flex flex-col gap-8 md:gap-12">
-
-        {/* Top row */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-12">
-          <a href="#" aria-label="Home" className="shrink-0">
-            <LogoIcon />
-          </a>
-          <div className="flex flex-wrap gap-x-8 gap-y-3">
-            {navLinks.map(({ label, href }) => (
-              <a key={label} href={href} className="text-sm leading-5 transition-colors" style={{ color: "rgba(46,58,92,0.8)" }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "#2E3A5C")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(46,58,92,0.8)")}
-              >
-                {label}
-              </a>
+    <footer id="contact" style={{ borderTop: "1px solid var(--hairline)", marginTop: "clamp(64px, 10vw, 128px)" }}>
+      <div
+        className="container-site grid grid-cols-1 md:grid-cols-[1fr_auto] items-end"
+        style={{ gap: 40, paddingTop: "clamp(48px, 7vw, 88px)", paddingBottom: "clamp(40px, 5vw, 64px)" }}
+      >
+        <div>
+          <p className="t-h2" style={{ maxWidth: "26ch", margin: "0 0 28px" }}>
+            If you&rsquo;d like to talk through a role or a project, I&rsquo;m easy to reach.
+          </p>
+          <ul className="flex flex-wrap t-body" style={{ gap: "8px 28px" }}>
+            {contacts.map(({ label, href, external }) => (
+              <li key={label}>
+                <a
+                  className="link"
+                  href={href}
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  {label}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
-
-        {/* Divider */}
-        <div style={{ borderTop: "1px solid rgba(46,58,92,0.15)" }} />
-
-        {/* Bottom row */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-0">
-          <span className="text-sm leading-5" style={{ color: "#2E3A5C" }}>
-            © {new Date().getFullYear()} Nomi Reiss. All rights reserved.
-          </span>
+        <div className="t-small md:text-right" style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+          <p>
+            Toronto &middot; <LocalTime />
+          </p>
+          <p>Available for opportunities</p>
         </div>
-
       </div>
     </footer>
   );
