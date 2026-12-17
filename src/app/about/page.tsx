@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-const MONA = "var(--font-display)";
+const MONA = "var(--font-sans)";
 const INTER = "var(--font-sans)";
 
 function Divider() {
-  return <div className="my-10 md:my-[72px]" style={{ borderTop: "1px solid #E3DFD7" }} />;
+  return <div className="my-10 md:my-[72px]" style={{ borderTop: "1px solid #EAE8E2" }} />;
 }
 
 export default function AboutPage() {
@@ -16,7 +16,7 @@ export default function AboutPage() {
   return (
     <>
 
-      <main style={{ backgroundColor: "#F7F5F0", minHeight: "100vh" }}>
+      <main style={{ backgroundColor: "#FCFBF9", minHeight: "100vh" }}>
         <div style={{ maxWidth: "1280px", margin: "0 auto", paddingLeft: pad, paddingRight: pad }}>
 
           {/* Back */}
@@ -75,7 +75,7 @@ export default function AboutPage() {
                     fontFamily: INTER,
                     fontSize: "0.95rem",
                     fontWeight: 500,
-                    color: "#F7F5F0",
+                    color: "#FCFBF9",
                     textDecoration: "none",
                     transition: "all 0.2s ease",
                   }}

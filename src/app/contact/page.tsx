@@ -15,7 +15,7 @@ function LinkedinIcon() {
 }
 import { sendContactEmail } from "./actions";
 
-const MONA = "var(--font-display)";
+const MONA = "var(--font-sans)";
 const INTER = "var(--font-sans)";
 
 const inputStyle = {
@@ -25,7 +25,7 @@ const inputStyle = {
   fontWeight: 400,
   color: "#1C1C1C",
   backgroundColor: "#FFFFFF",
-  border: "1px solid #E3DFD7",
+  border: "1px solid #EAE8E2",
   borderRadius: "6px",
   padding: "14px 16px",
   outline: "none",
@@ -68,7 +68,7 @@ export default function ContactPage() {
   return (
     <>
 
-      <main style={{ backgroundColor: "#F7F5F0", minHeight: "100vh" }}>
+      <main style={{ backgroundColor: "#FCFBF9", minHeight: "100vh" }}>
         <div style={{ maxWidth: "1280px", margin: "0 auto", paddingLeft: pad, paddingRight: pad }}>
 
           {/* Back */}
@@ -111,7 +111,7 @@ export default function ContactPage() {
               {/* Form */}
               <div>
                 {status === "success" ? (
-                  <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "16px", padding: "40px", backgroundColor: "#FFFFFF", borderRadius: "10px", border: "1px solid #E3DFD7" }}>
+                  <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "16px", padding: "40px", backgroundColor: "#FFFFFF", borderRadius: "10px", border: "1px solid #EAE8E2" }}>
                     <CheckCircle size={32} color="#1C1C1C" />
                     <h2 style={{ fontFamily: MONA, fontWeight: 800, fontSize: "1.5rem", color: "#1C1C1C", margin: 0 }}>
                       Message sent.
@@ -138,8 +138,8 @@ export default function ContactPage() {
                           required
                           placeholder="Your name"
                           style={inputStyle}
-                          onFocus={e => { e.target.style.borderColor = "#1C1C1C"; e.target.style.boxShadow = "0 0 0 3px #E3DFD7"; }}
-                          onBlur={e => { e.target.style.borderColor = "#E3DFD7"; e.target.style.boxShadow = "none"; }}
+                          onFocus={e => { e.target.style.borderColor = "#1C1C1C"; e.target.style.boxShadow = "0 0 0 3px #EAE8E2"; }}
+                          onBlur={e => { e.target.style.borderColor = "#EAE8E2"; e.target.style.boxShadow = "none"; }}
                         />
                       </div>
                       <div>
@@ -151,8 +151,8 @@ export default function ContactPage() {
                           required
                           placeholder="your@email.com"
                           style={inputStyle}
-                          onFocus={e => { e.target.style.borderColor = "#1C1C1C"; e.target.style.boxShadow = "0 0 0 3px #E3DFD7"; }}
-                          onBlur={e => { e.target.style.borderColor = "#E3DFD7"; e.target.style.boxShadow = "none"; }}
+                          onFocus={e => { e.target.style.borderColor = "#1C1C1C"; e.target.style.boxShadow = "0 0 0 3px #EAE8E2"; }}
+                          onBlur={e => { e.target.style.borderColor = "#EAE8E2"; e.target.style.boxShadow = "none"; }}
                         />
                       </div>
                     </div>
@@ -166,8 +166,8 @@ export default function ContactPage() {
                         rows={7}
                         placeholder="Tell me about your project..."
                         style={{ ...inputStyle, resize: "vertical", lineHeight: 1.7 }}
-                        onFocus={e => { e.target.style.borderColor = "#1C1C1C"; e.target.style.boxShadow = "0 0 0 3px #E3DFD7"; }}
-                        onBlur={e => { e.target.style.borderColor = "#E3DFD7"; e.target.style.boxShadow = "none"; }}
+                        onFocus={e => { e.target.style.borderColor = "#1C1C1C"; e.target.style.boxShadow = "0 0 0 3px #EAE8E2"; }}
+                        onBlur={e => { e.target.style.borderColor = "#EAE8E2"; e.target.style.boxShadow = "none"; }}
                       />
                     </div>
 
@@ -191,7 +191,7 @@ export default function ContactPage() {
                           fontFamily: INTER,
                           fontSize: "0.95rem",
                           fontWeight: 500,
-                          color: "#F7F5F0",
+                          color: "#FCFBF9",
                           border: "none",
                           cursor: status === "sending" ? "not-allowed" : "pointer",
                           transition: "all 0.2s ease",
@@ -209,7 +209,7 @@ export default function ContactPage() {
 
               {/* Sidebar */}
               <aside className="md:sticky md:top-[120px] pb-16 md:pb-0" style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
-                <div style={{ borderLeft: "2px solid #E3DFD7", paddingLeft: "16px", display: "flex", flexDirection: "column", gap: "20px" }}>
+                <div style={{ borderLeft: "2px solid #EAE8E2", paddingLeft: "16px", display: "flex", flexDirection: "column", gap: "20px" }}>
                   <p style={{ fontFamily: INTER, fontSize: "0.82rem", fontWeight: 500, letterSpacing: "0.12em", color: "#6E6A64", textTransform: "uppercase", margin: 0 }}>
                     Get in touch
                   </p>

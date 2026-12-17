@@ -122,7 +122,7 @@ export function MoreWork({ items }: { items: { title: string; subtitle: string; 
         {items.map((it) => (
           <li key={it.title} style={{ borderBottom: "1px solid var(--hairline)" }}>
             <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between" style={{ padding: "20px 0", gap: 4 }}>
-              <Link href={it.href} className="link t-h2" style={{ fontFamily: "var(--font-display)" }}>
+              <Link href={it.href} className="link t-h2" style={{ fontFamily: "var(--font-sans)" }}>
                 {it.title}
               </Link>
               <span className="t-small">{it.subtitle}</span>

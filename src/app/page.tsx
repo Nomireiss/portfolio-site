@@ -4,9 +4,9 @@ import SelectedWork from "@/components/home/SelectedWork";
 import { Frag } from "@/components/Fragment";
 
 const stats = [
-  { value: "+104%", label: "YoY subscriptions" },
-  { value: "~3x", label: "faster activation" },
-  { value: "6 years", label: "sole designer across 3 products" },
+  { value: "+104%", label: "YoY subscriptions · Nylas" },
+  { value: "6 of 8", label: "New sectors adopted · SeeTree" },
+  { value: "6 years", label: "Sole designer, end to end" },
 ];
 
 /*
@@ -76,7 +76,7 @@ export default function Home() {
               data-tint="neutral"
               style={{ padding: "clamp(20px, 2.5vw, 28px)", height: "100%", minHeight: 220, display: "flex", flexDirection: "column", justifyContent: "flex-end" }}
             >
-              <h3 className="t-lead" style={{ fontFamily: "var(--font-display)", margin: "0 0 12px" }}>Prototyping in code</h3>
+              <h3 className="t-lead" style={{ fontFamily: "var(--font-sans)", margin: "0 0 12px" }}>Prototyping in code</h3>
               <p className="t-body">
                 I pressure-test specs with Claude before Figma, build working prototypes with Claude and Cursor, then bring them back into Figma for polish and accessibility passes.
               </p>

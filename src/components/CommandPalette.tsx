@@ -3,8 +3,8 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 
-const MONA = "var(--font-display)";
-const MONO = "'JetBrains Mono', 'Courier New', monospace";
+const MONA = "var(--font-sans)";
+const MONO = "var(--font-sans)";
 const INTER = "var(--font-sans)";
 
 type ResultItem = {
@@ -210,7 +210,7 @@ export default function CommandPalette() {
         style={{
           width: "100%", maxWidth: "560px", margin: "0 16px",
           backgroundColor: "#FFFFFF",
-          border: "1px solid #E3DFD7",
+          border: "1px solid #EAE8E2",
           borderRadius: "12px",
           boxShadow: "0 24px 64px rgba(28,28,28,0.18), 0 4px 16px rgba(28,28,28,0.08)",
           overflow: "hidden",
@@ -220,7 +220,7 @@ export default function CommandPalette() {
         <div style={{
           display: "flex", alignItems: "center", gap: "12px",
           padding: "16px 20px",
-          borderBottom: filtered.length > 0 ? "1px solid #E3DFD7" : "none",
+          borderBottom: filtered.length > 0 ? "1px solid #EAE8E2" : "none",
         }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6A64" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
             <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
@@ -238,7 +238,7 @@ export default function CommandPalette() {
           />
           <kbd style={{
             fontFamily: MONO, fontSize: "10px", color: "#6E6A64",
-            border: "1px solid #E3DFD7", borderRadius: "4px",
+            border: "1px solid #EAE8E2", borderRadius: "4px",
             padding: "2px 6px", flexShrink: 0,
           }}>
             ESC
@@ -269,7 +269,7 @@ export default function CommandPalette() {
                       style={{
                         display: "flex", alignItems: "center", justifyContent: "space-between",
                         padding: "9px 20px",
-                        backgroundColor: isActive ? (item.isEasterEgg ? "#1C1C1C" : "#F7F5F0") : "transparent",
+                        backgroundColor: isActive ? (item.isEasterEgg ? "#1C1C1C" : "#FCFBF9") : "transparent",
                         cursor: item.isEasterEgg ? "default" : "pointer",
                         transition: "background-color 0.1s ease",
                       }}
@@ -308,7 +308,7 @@ export default function CommandPalette() {
 
         {/* Footer hint */}
         <div style={{
-          borderTop: "1px solid #E3DFD7",
+          borderTop: "1px solid #EAE8E2",
           padding: "10px 20px",
           display: "flex", gap: "16px", alignItems: "center",
         }}>
@@ -321,7 +321,7 @@ export default function CommandPalette() {
               {keys.map(k => (
                 <kbd key={k} style={{
                   fontFamily: MONO, fontSize: "10px", color: "#6E6A64",
-                  border: "1px solid #E3DFD7", borderRadius: "3px",
+                  border: "1px solid #EAE8E2", borderRadius: "3px",
                   padding: "1px 5px",
                 }}>
                   {k}
