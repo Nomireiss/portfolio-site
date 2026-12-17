@@ -6,7 +6,7 @@ type Layer = {
   file: string;
   alt: string;
   dark?: boolean;
-  /** Position inside the field, in percentages of the field box */
+  /** Position inside the 5:4 field, in percentages. Height = width * 5 / (4 * image ratio) so crops are not cut. */
   box: { top: string; left: string; width: string; height: string };
 };
 
@@ -27,11 +27,11 @@ const projects: Project[] = [
     tint: "nylas",
     layers: [
       // lead: code panel on the dark panel
-      { file: "nylas-explorer-code-panel.png", alt: "Nylas API Explorer code panel", dark: true, box: { top: "20%", left: "6%", width: "58%", height: "62%" } },
+      { file: "nylas-explorer-code-panel.png", alt: "Nylas API Explorer code panel", dark: true, box: { top: "22%", left: "6%", width: "58%", height: "44.2%" } },
       // overlapping results table
-      { file: "nylas-explorer-results-table.png", alt: "Nylas API Explorer results table", box: { top: "42%", left: "40%", width: "54%", height: "48%" } },
+      { file: "nylas-explorer-results-table.png", alt: "Nylas API Explorer results table", box: { top: "52%", left: "40%", width: "54%", height: "32.4%" } },
       // thin strip
-      { file: "nylas-overview-header-grants.png", alt: "Nylas dashboard overview header showing grants", box: { top: "7%", left: "28%", width: "66%", height: "8%" } },
+      { file: "nylas-overview-header-grants.png", alt: "Nylas dashboard overview header showing grants", box: { top: "8%", left: "28%", width: "66%", height: "6.7%" } },
     ],
     outcomes: [
       "Subscriptions up 104% year over year.",
@@ -45,9 +45,9 @@ const projects: Project[] = [
     href: "/work/seetree",
     tint: "seetree",
     layers: [
-      { file: "seetree-map-missions.png", alt: "SeeTree map with active missions", box: { top: "8%", left: "6%", width: "64%", height: "66%" } },
-      { file: "seetree-bindweeds-widget.png", alt: "SeeTree bindweeds widget", box: { top: "14%", left: "62%", width: "32%", height: "44%" } },
-      { file: "seetree-field-activity.png", alt: "SeeTree field activity panel", box: { top: "64%", left: "30%", width: "52%", height: "28%" } },
+      { file: "seetree-map-missions.png", alt: "SeeTree map with active missions", box: { top: "10%", left: "6%", width: "52%", height: "71%" } },
+      { file: "seetree-bindweeds-widget.png", alt: "SeeTree bindweeds widget", box: { top: "8%", left: "66%", width: "22%", height: "57.9%" } },
+      { file: "seetree-field-activity.png", alt: "SeeTree field activity panel", box: { top: "62%", left: "42%", width: "26%", height: "30.1%" } },
     ],
     outcomes: [
       "Adopted across six of eight new sectors.",
@@ -61,9 +61,9 @@ const projects: Project[] = [
     href: "/work/mytzedakah",
     tint: "mytz",
     layers: [
-      { file: "mytz-fund-card.png", alt: "MyTzedakah giving fund card", box: { top: "10%", left: "8%", width: "46%", height: "80%" } },
-      { file: "mytz-charity-chips.png", alt: "MyTzedakah charity selection chips", box: { top: "16%", left: "50%", width: "44%", height: "18%" } },
-      { file: "mytz-wheel-select.png", alt: "MyTzedakah amount wheel selector", box: { top: "46%", left: "56%", width: "34%", height: "42%" } },
+      { file: "mytz-fund-card.png", alt: "MyTzedakah giving fund card", box: { top: "14%", left: "8%", width: "36%", height: "70.7%" } },
+      { file: "mytz-charity-chips.png", alt: "MyTzedakah charity selection chips", box: { top: "14%", left: "50%", width: "44%", height: "11.3%" } },
+      { file: "mytz-wheel-select.png", alt: "MyTzedakah amount wheel selector", box: { top: "34%", left: "56%", width: "30%", height: "49.5%" } },
     ],
     outcomes: [
       "Shipped a consumer fundraising app and a B2B white-label platform.",

@@ -110,7 +110,7 @@ export default function NylasPage() {
 
       {/* The solution: Explorers */}
       <Wide>
-        <FragFigure tint={T} columns="1fr 1fr">
+        <FragFigure tint={T}>
           <Frag file="nylas-explorer-fetch-step.png" alt="Email Explorer: fetch step" ratio="4 / 3" />
           <Frag file="nylas-explorer-results-table.png" alt="Email Explorer: results table" ratio="4 / 3" />
         </FragFigure>
