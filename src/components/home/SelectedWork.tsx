@@ -17,7 +17,10 @@ type Project = {
   oneLiner: string;
   href: string;
   tint: Tint;
-  layers: [Layer, Layer, Layer]; // max 3 fragments per composition
+  /** Max 3 fragments per composition. Omit when a single cover image fills the field. */
+  layers?: [Layer, Layer, Layer];
+  /** A finished composite (its own background) that fills the field edge to edge. */
+  cover?: { file: string; alt: string };
   outcomes: string[];
 };
 
@@ -62,11 +65,8 @@ const projects: Project[] = [
     oneLiner: "Consumer fintech",
     href: "/work/mytzedakah",
     tint: "mytz",
-    layers: [
-      { file: "mytz-fund-card.png", alt: "MyTzedakah giving fund card", box: { top: "14%", left: "8%", width: "36%", height: "69.9%" } },
-      { file: "mytz-charity-chips.png", alt: "MyTzedakah charity selection chips", box: { top: "14%", left: "50%", width: "44%", height: "11.3%" } },
-      { file: "mytz-wheel.png", alt: "MyTzedakah amount wheel selector", bare: true, box: { top: "34%", left: "56%", width: "30%", height: "37.3%" } },
-    ],
+    // Same thumbnail as the live site (web-sized copy of /MTF Card.png)
+    cover: { file: "mytz-cover.jpg", alt: "MyTzedakah fund view on desktop and mobile" },
     outcomes: [
       "Shipped a consumer fundraising app and a B2B white-label platform.",
       "One brand system flexing across co-branded partners.",
@@ -83,7 +83,8 @@ function Composition({ project }: { project: Project }) {
   return (
     <Link href={project.href} tabIndex={-1} aria-hidden="true" className="block">
       <div className="field comp" data-tint={project.tint}>
-        {project.layers.map((layer, i) => (
+        {project.cover && <Frag file={project.cover.file} alt={project.cover.alt} bare fill className="comp-cover" />}
+        {project.layers?.map((layer, i) => (
           <div
             key={layer.file}
             className={`layer ${layerClass[i]}`}
