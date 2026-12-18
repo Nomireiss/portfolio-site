@@ -1,5 +1,5 @@
 import { CaseMain, CaseHeader, Impact, Section, Wide, P, Bullets, Bullet, MoreWork } from "@/components/case";
-import { Frag, FragFigure, Evidence } from "@/components/Fragment";
+import { Evidence } from "@/components/Fragment";
 
 const T = "nylas" as const;
 
@@ -135,27 +135,6 @@ export default function NylasPage() {
 
       <Wide>
         <Evidence tint={T} file="web/nylas-ui-updated.png" bare alt="NDS Component Library" />
-      </Wide>
-
-      {/* 05 */}
-      <Section eyebrow="05" title="Marketing site redesign.">
-        <p className="t-eyebrow" style={{ marginTop: -12, marginBottom: 28 }}>In progress; partial soft-launch.</p>
-        <P>
-          In parallel with the dashboard work, I led the visual redesign of the Nylas marketing site, repositioning the brand from &ldquo;a collection of APIs&rdquo; to &ldquo;the infrastructure that powers communications.&rdquo; The goal was to push past the flat, grim aesthetic that dominates developer infrastructure marketing, using atmospheric dark mode, editorial dark/light pacing, and a restrained accent system to make the brand feel present and intentional.
-        </P>
-        <P>A version of the new homepage is live, with elements of the previous design still in place. The remaining pages are pre-launch.</P>
-      </Section>
-
-      {/* Four page captures, shown as two compositions of two so no composition exceeds three */}
-      <Wide>
-        <FragFigure tint={T} columns="1fr 1fr">
-          <Frag file="web/nylas-marketing-homepage-dark.jpg" alt="Nylas Marketing Site: Homepage" style={{ aspectRatio: "4 / 3", objectFit: "cover", objectPosition: "top" }} />
-          <Frag file="web/nylas-marketing-scheduler.jpg" alt="Nylas Marketing Site: Scheduler page" style={{ aspectRatio: "4 / 3", objectFit: "cover", objectPosition: "top" }} />
-        </FragFigure>
-        <FragFigure tint={T} columns="1fr 1fr">
-          <Frag file="web/nylas-marketing-email.jpg" alt="Nylas Marketing Site: Email product page" style={{ aspectRatio: "4 / 3", objectFit: "cover", objectPosition: "top" }} />
-          <Frag file="web/nylas-marketing-solutions.jpg" alt="Nylas Marketing Site: Solutions page" style={{ aspectRatio: "4 / 3", objectFit: "cover", objectPosition: "top" }} />
-        </FragFigure>
       </Wide>
 
       {/* Outcome */}
