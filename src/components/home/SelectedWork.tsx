@@ -8,7 +8,7 @@ type Layer = {
   dark?: boolean;
   /** Transparent cut-out: placed bare, no mount */
   bare?: boolean;
-  /** Position inside the 5:4 field, in percentages. Height = width * 5 / (4 * image ratio) so crops are not cut. */
+  /** Position inside the 16:10 field, in percentages. Height = width * 1.6 / image ratio so crops are not cut. */
   box: { top: string; left: string; width: string; height: string };
 };
 
@@ -32,11 +32,11 @@ const projects: Project[] = [
     tint: "nylas",
     layers: [
       // lead: code panel on the dark panel
-      { file: "nylas-explorer-code-panel.png", alt: "Nylas API Explorer code panel", dark: true, box: { top: "22%", left: "6%", width: "58%", height: "44.2%" } },
+      { file: "nylas-explorer-code-panel.png", alt: "Nylas API Explorer code panel", dark: true, box: { top: "20%", left: "6%", width: "58%", height: "56.5%" } },
       // overlapping results table
-      { file: "nylas-explorer-results-table.png", alt: "Nylas API Explorer results table", box: { top: "52%", left: "40%", width: "54%", height: "32.4%" } },
+      { file: "nylas-explorer-results-table.png", alt: "Nylas API Explorer results table", box: { top: "50%", left: "40%", width: "54%", height: "41.4%" } },
       // small pill
-      { file: "nylas-overview-grants-pill.png", alt: "Nylas dashboard overview grants pill", box: { top: "8%", left: "28%", width: "40%", height: "7.1%" } },
+      { file: "nylas-overview-grants-pill.png", alt: "Nylas dashboard overview grants pill", box: { top: "6%", left: "28%", width: "40%", height: "9.1%" } },
     ],
     outcomes: [
       "Subscriptions up 104% year over year.",

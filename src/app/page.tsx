@@ -43,10 +43,10 @@ export default function Home() {
           {stats.map((s, i) => (
             <div
               key={s.label}
-              className={`flex flex-col-reverse justify-end ${i > 0 ? "border-t md:border-t-0 md:border-l md:pl-8 lg:pl-12" : ""}`}
-              style={{ padding: "clamp(24px, 3vw, 36px) 0", paddingLeft: i > 0 ? undefined : 0, borderColor: "var(--hairline)" }}
+              className={`flex flex-col-reverse justify-end md:pr-6 ${i > 0 ? "border-t md:border-t-0 md:border-l md:pl-10 lg:pl-14" : ""}`}
+              style={{ paddingTop: "clamp(28px, 3.5vw, 48px)", paddingBottom: "clamp(28px, 3.5vw, 48px)", borderColor: "var(--hairline)" }}
             >
-              <dt className="t-eyebrow" style={{ marginTop: 12 }}>{s.label}</dt>
+              <dt className="t-eyebrow" style={{ marginTop: 14 }}>{s.label}</dt>
               <dd className="t-num" style={{ margin: 0 }}>{s.value}</dd>
             </div>
           ))}

@@ -272,7 +272,7 @@
 .placeholder.is-dark { background: var(--panel); color: var(--panel-text); outline-color: var(--panel-text-secondary); }
 
 /* Composition (homepage). Layers part 2 to 4px on hover (interaction 2). */
-.comp { aspect-ratio: 5 / 4; border-radius: 4px; }
+.comp { aspect-ratio: 16 / 10; border-radius: 4px; }
 .comp .layer {
   position: absolute;
   transition: transform var(--dur) var(--ease);
@@ -284,7 +284,7 @@
 /* Mounted layers take their height from the image, so the 1px border never crops it. */
 .comp .layer > .placeholder { height: 100%; }
 /* A single transparent mockup, centred on the field */
-.comp > .comp-cover { position: absolute; left: 7%; top: 50%; width: 86%; height: auto; transform: translateY(-50%); }
+.comp > .comp-cover { position: absolute; left: 3%; top: 50%; width: 94%; height: auto; transform: translateY(-50%); }
 
 /* Case-study figures */
 .figure-frag { padding: clamp(24px, 5vw, 64px); }
