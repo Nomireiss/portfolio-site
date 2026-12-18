@@ -286,6 +286,17 @@
 /* A single transparent mockup, centred on the field */
 .comp > .comp-cover { position: absolute; left: 3%; top: 50%; width: 94%; height: auto; transform: translateY(-50%); }
 
+/* Craft: tool logos in small squares */
+.tool-logos { display: flex; gap: 10px; list-style: none; padding: 0; margin: 0 0 20px; }
+.tool-logo {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--hairline); border-radius: 8px; background: var(--ground);
+  overflow: hidden;
+}
+.tool-logo img { width: 24px; height: 24px; object-fit: contain; display: block; }
+.tool-logo-missing { font-size: 0.5625rem; font-weight: 500; line-height: 1; color: var(--text-secondary); outline: 1px dashed var(--text-secondary); outline-offset: 3px; padding: 2px; }
+
 /* Case-study figures */
 .figure-frag { padding: clamp(24px, 5vw, 64px); }
 .figure-bleed {

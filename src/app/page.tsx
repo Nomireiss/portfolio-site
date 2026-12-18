@@ -1,7 +1,7 @@
 import Greeting from "@/components/Greeting";
 import Reveal from "@/components/Reveal";
 import SelectedWork from "@/components/home/SelectedWork";
-import { Frag } from "@/components/Fragment";
+import { publicFileExists } from "@/components/Fragment";
 
 const stats = [
   { value: "+104%", label: "YoY subscriptions · Nylas" },
@@ -10,14 +10,30 @@ const stats = [
 ];
 
 /*
-  Craft: painting-detail images. None exist in the repo yet, so these resolve to labeled placeholders.
-  Drop files at these paths in public/work/ and they will appear with no code change.
+  Tools shown above "Prototyping in code". Logos load from public/logos/<slug>.svg (or .png).
+  Until a file is there, its square shows a labeled placeholder; dropping the file in needs no code change.
 */
-const paintings = [
-  { file: "painting-detail-1.jpg", alt: "Oil painting, detail" },
-  { file: "painting-detail-2.jpg", alt: "Oil painting, detail" },
-  { file: "painting-detail-3.jpg", alt: "Oil painting, detail" },
+const tools = [
+  { slug: "claude", name: "Claude" },
+  { slug: "cursor", name: "Cursor" },
+  { slug: "figma", name: "Figma" },
 ];
+
+function ToolLogo({ slug, name }: { slug: string; name: string }) {
+  const src = [`/logos/${slug}.svg`, `/logos/${slug}.png`].find(publicFileExists);
+  return (
+    <li className="tool-logo" title={name}>
+      {src ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt={name} />
+      ) : (
+        <span role="img" aria-label={`Missing logo: ${name}`} data-missing-asset={`/logos/${slug}.svg`} className="tool-logo-missing">
+          {name}
+        </span>
+      )}
+    </li>
+  );
+}
 
 export default function Home() {
   return (
@@ -59,30 +75,17 @@ export default function Home() {
       {/* 4. Craft */}
       <Reveal as="section" className="container-site" style={{ marginTop: "clamp(96px, 14vw, 176px)" }}>
         <h2 className="t-eyebrow" style={{ marginBottom: "clamp(24px, 4vw, 40px)" }}>Craft</h2>
-        <ul className="grid grid-cols-2 lg:grid-cols-4" style={{ gap: "clamp(12px, 2vw, 24px)", listStyle: "none", padding: 0, margin: 0 }}>
-          {paintings.map((p) => (
-            <li key={p.file}>
-              <figure style={{ margin: 0 }}>
-                <div className="field" style={{ aspectRatio: "4 / 5" }}>
-                  <Frag file={p.file} alt={p.alt} fill bare style={{ height: "100%", objectFit: "cover" }} />
-                </div>
-                <figcaption className="t-small" style={{ marginTop: 10 }}>Oil on canvas (detail), painted by me</figcaption>
-              </figure>
-            </li>
-          ))}
-          <li className="col-span-2 lg:col-span-1">
-            <div
-              className="field"
-              data-tint="neutral"
-              style={{ padding: "clamp(20px, 2.5vw, 28px)", height: "100%", minHeight: 220, display: "flex", flexDirection: "column", justifyContent: "flex-end" }}
-            >
-              <h3 className="t-lead" style={{ fontFamily: "var(--font-sans)", margin: "0 0 12px" }}>Prototyping in code</h3>
-              <p className="t-body">
-                I pressure-test specs with Claude before Figma, build working prototypes with Claude and Cursor, then bring them back into Figma for polish and accessibility passes.
-              </p>
-            </div>
-          </li>
-        </ul>
+        <div className="field" data-tint="neutral" style={{ padding: "clamp(24px, 4vw, 48px)" }}>
+          <ul aria-label="Tools" className="tool-logos">
+            {tools.map((t) => (
+              <ToolLogo key={t.slug} {...t} />
+            ))}
+          </ul>
+          <h3 className="t-lead" style={{ fontFamily: "var(--font-sans)", margin: "0 0 12px" }}>Prototyping in code</h3>
+          <p className="t-body" style={{ maxWidth: "68ch", margin: 0 }}>
+            I pressure-test specs with Claude before Figma, build working prototypes with Claude and Cursor, then bring them back into Figma for polish and accessibility passes.
+          </p>
+        </div>
       </Reveal>
     </main>
   );
