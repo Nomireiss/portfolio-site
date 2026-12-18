@@ -24,9 +24,15 @@ type FragProps = {
   /** Fill the parent box (compositions) instead of natural height */
   fill?: boolean;
   eager?: boolean;
+  /** No mount (no border, radius, shadow). For transparent cut-outs and artwork that fills its own field. */
+  bare?: boolean;
 };
 
-export function Frag({ file, alt, ratio = "16 / 10", dark, className = "", style, fill, eager }: FragProps) {
+/**
+ * Every fragment sits in the one shared mount (.mount): 12px radius, overflow hidden,
+ * 1px border, one shadow, no padding. The image fills it edge to edge.
+ */
+export function Frag({ file, alt, ratio = "16 / 10", dark, className = "", style, fill, eager, bare }: FragProps) {
   const src = file.startsWith("/") ? file : `/work/${file}`;
   const exists = publicFileExists(src);
   const name = src.split("/").pop();
@@ -37,7 +43,7 @@ export function Frag({ file, alt, ratio = "16 / 10", dark, className = "", style
         role="img"
         aria-label={`Missing image: ${name}`}
         data-missing-asset={src}
-        className={`placeholder ${dark ? "is-dark" : ""} ${className}`}
+        className={`placeholder ${bare ? "" : "mount"} ${dark ? "is-dark" : ""} ${className}`}
         style={{ aspectRatio: fill ? undefined : ratio, height: fill ? "100%" : undefined, ...style }}
       >
         <span className="ph-kicker">Missing asset</span>
@@ -46,7 +52,7 @@ export function Frag({ file, alt, ratio = "16 / 10", dark, className = "", style
     );
   }
 
-  return (
+  const img = (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={encodeURI(src)}
@@ -54,10 +60,13 @@ export function Frag({ file, alt, ratio = "16 / 10", dark, className = "", style
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : undefined}
       decoding="async"
-      className={`frag ${dark ? "frag-dark" : ""} ${className}`}
+      className={`frag ${bare ? className : ""}`}
       style={style}
     />
   );
+
+  if (bare) return img;
+  return <div className={`mount ${className}`}>{img}</div>;
 }
 
 /** One field, 1 to 3 fragments. Fragments never bleed past the content column. */
