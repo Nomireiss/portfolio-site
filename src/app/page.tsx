@@ -67,11 +67,8 @@ export default function Home() {
         </dl>
       </Reveal>
 
-      {/* 3. Selected work */}
-      <SelectedWork />
-
-      {/* 4. Craft */}
-      <Reveal as="section" className="container-site" style={{ marginTop: "clamp(96px, 14vw, 176px)" }}>
+      {/* 3. Craft */}
+      <Reveal as="section" className="container-site" style={{ marginBottom: "clamp(80px, 12vw, 160px)" }}>
         <h2 className="sr-only">Craft</h2>
         <div className="field" data-tint="neutral" style={{ padding: "clamp(24px, 4vw, 48px)" }}>
           <ul aria-label="Tools" className="tool-logos">
@@ -85,6 +82,9 @@ export default function Home() {
           </p>
         </div>
       </Reveal>
+
+      {/* 4. Selected work */}
+      <SelectedWork />
     </main>
   );
 }
