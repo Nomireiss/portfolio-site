@@ -11,7 +11,7 @@ export default function NylasPage() {
         title={<>Closing the gap between<br />try it and ship it.</>}
         meta={[
           { label: "Company", value: "Nylas" },
-          { label: "Role", value: "Principal Product Designer (sole designer + Dashboard PM)" },
+          { label: "Role", value: "Senior Product Designer (sole designer + Dashboard PM)" },
           { label: "Stack", value: "shadcn / Tailwind / React" },
           { label: "Year", value: "2024–present" },
         ]}

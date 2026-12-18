@@ -1,4 +1,3 @@
-import Greeting from "@/components/Greeting";
 import Reveal from "@/components/Reveal";
 import SelectedWork from "@/components/home/SelectedWork";
 import { publicFileExists } from "@/components/Fragment";
@@ -40,8 +39,7 @@ export default function Home() {
     <main>
       {/* 1. Hero */}
       <Reveal as="header" className="container-site" style={{ paddingTop: "clamp(56px, 10vw, 144px)", paddingBottom: "clamp(56px, 8vw, 112px)" }}>
-        <Greeting className="t-eyebrow" />
-        <h1 className="t-display md:max-w-[16ch]" style={{ margin: "20px 0 28px" }}>
+        <h1 className="t-display md:max-w-[16ch]" style={{ margin: "0 0 28px" }}>
           I design the moments where products prove themselves.
         </h1>
         <p className="t-lead" style={{ maxWidth: "40ch" }}>
@@ -74,7 +72,7 @@ export default function Home() {
 
       {/* 4. Craft */}
       <Reveal as="section" className="container-site" style={{ marginTop: "clamp(96px, 14vw, 176px)" }}>
-        <h2 className="t-eyebrow" style={{ marginBottom: "clamp(24px, 4vw, 40px)" }}>Craft</h2>
+        <h2 className="sr-only">Craft</h2>
         <div className="field" data-tint="neutral" style={{ padding: "clamp(24px, 4vw, 48px)" }}>
           <ul aria-label="Tools" className="tool-logos">
             {tools.map((t) => (
