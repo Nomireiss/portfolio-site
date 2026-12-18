@@ -90,19 +90,20 @@ export default function AboutPage() {
               <div className="order-1 md:order-2 md:sticky md:top-[120px]">
                 <div style={{
                   width: "100%",
-                  maxWidth: "350px",
-                  aspectRatio: "1",
-                  borderRadius: "50%",
+                  maxWidth: "320px",
+                  aspectRatio: "4 / 5",
+                  borderRadius: "4px",
                   overflow: "hidden",
+                  border: "1px solid rgba(28,28,28,0.07)",
+                  boxShadow: "0 10px 30px rgba(28,28,28,0.08)",
                 }}>
                   <img
-                    src="/kgr (1).png"
+                    src="/portrait-bw.png"
                     alt="Nomi Reiss"
                     style={{
                       width: "100%",
                       height: "100%",
                       objectFit: "cover",
-                      objectPosition: "center 20%",
                       display: "block",
                     }}
                   />
