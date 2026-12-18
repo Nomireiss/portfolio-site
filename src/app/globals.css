@@ -17,9 +17,12 @@
   --text: #1C1C1C;
   --text-secondary: #6E6A64;
 
+  /* Accent: one token shared by the stat numerals and link hover underlines */
+  --brand-accent: #C64570;
+
   /* Links */
   --link: #1C1C1C;
-  --link-hover: #D4537E;
+  --link-hover: var(--brand-accent);
 
   /* Image containers: one warm cream on every page */
   --field: #F5F2EC;
@@ -192,7 +195,7 @@
   line-height: 1;
   letter-spacing: -0.02em;
   font-variant-numeric: lining-nums tabular-nums;
-  color: var(--text);
+  color: var(--brand-accent);
 }
 
 /* ── Links: underline draws in on hover (interaction 3) ── */
