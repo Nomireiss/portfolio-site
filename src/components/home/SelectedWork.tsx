@@ -65,8 +65,8 @@ const projects: Project[] = [
     oneLiner: "Consumer fintech",
     href: "/work/mytzedakah",
     tint: "mytz",
-    // Same thumbnail as the live site (web-sized copy of /MTF Card.png)
-    cover: { file: "mytz-cover.jpg", alt: "MyTzedakah fund view on desktop and mobile" },
+    // Same mockups as the live site thumbnail, on the cream field instead of its gradient
+    cover: { file: "web/mytz-myfund.png", alt: "MyTzedakah fund view on desktop and mobile" },
     outcomes: [
       "Shipped a consumer fundraising app and a B2B white-label platform.",
       "One brand system flexing across co-branded partners.",
