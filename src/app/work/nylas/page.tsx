@@ -22,7 +22,7 @@ export default function NylasPage() {
       </CaseHeader>
 
       <Wide>
-        <Evidence tint={T} file="/Group 10122997.png" alt="Nylas Platform Hero Shot" eager />
+        <Evidence tint={T} file="web/nylas-hero.png" bare alt="Nylas Platform Hero Shot" eager />
       </Wide>
 
       {/* The problem */}
@@ -46,9 +46,7 @@ export default function NylasPage() {
       </Section>
 
       <Wide>
-        <FragFigure tint={T}>
-          <Frag file="nylas-legacy-connect-banner.png" alt="The legacy Nylas connect banner" ratio="16 / 4" />
-        </FragFigure>
+        <Evidence tint={T} file="web/nylas-new-and-old.png" bare alt="New and Old Dashboard Comparison" />
       </Wide>
 
       {/* My role */}
@@ -102,21 +100,9 @@ export default function NylasPage() {
         </P>
       </Section>
 
-      <Wide>
-        <FragFigure tint={T}>
-          <Frag file="nylas-wizard-setup-controls.png" alt="Rejected exploration: guided setup wizard controls" ratio="16 / 9" />
-        </FragFigure>
-      </Wide>
-
       {/* The solution: Explorers */}
       <Wide>
-        <FragFigure tint={T}>
-          <Frag file="nylas-explorer-fetch-step.png" alt="Email Explorer: fetch step" ratio="4 / 3" />
-          <Frag file="nylas-explorer-results-table.png" alt="Email Explorer: results table" ratio="4 / 3" />
-        </FragFigure>
-        <FragFigure tint={T}>
-          <Frag file="nylas-notetaker-send.png" alt="Notetaker Explorer: send step" ratio="16 / 9" />
-        </FragFigure>
+        <Evidence tint={T} file="/explorers.jpg" alt="Product Explorers" />
       </Wide>
 
       {/* 03 */}
@@ -131,7 +117,7 @@ export default function NylasPage() {
       </Section>
 
       <Wide>
-        <Evidence tint={T} file="/agent-accounts.png" alt="Agent Accounts" />
+        <Evidence tint={T} file="web/nylas-agent-accounts.jpg" alt="Agent Accounts" />
       </Wide>
 
       {/* 04 */}
@@ -148,7 +134,7 @@ export default function NylasPage() {
       </Section>
 
       <Wide>
-        <Evidence tint={T} file="/Nylas UI updated.png" alt="NDS Component Library" />
+        <Evidence tint={T} file="web/nylas-ui-updated.png" bare alt="NDS Component Library" />
       </Wide>
 
       {/* 05 */}
@@ -163,12 +149,12 @@ export default function NylasPage() {
       {/* Four page captures, shown as two compositions of two so no composition exceeds three */}
       <Wide>
         <FragFigure tint={T} columns="1fr 1fr">
-          <Frag file="/marketing-site-homepage-dark.jpg" alt="Nylas Marketing Site: Homepage" style={{ aspectRatio: "4 / 3", objectFit: "cover", objectPosition: "top" }} />
-          <Frag file="/scheduler-product-page.jpg" alt="Nylas Marketing Site: Scheduler page" style={{ aspectRatio: "4 / 3", objectFit: "cover", objectPosition: "top" }} />
+          <Frag file="web/nylas-marketing-homepage-dark.jpg" alt="Nylas Marketing Site: Homepage" style={{ aspectRatio: "4 / 3", objectFit: "cover", objectPosition: "top" }} />
+          <Frag file="web/nylas-marketing-scheduler.jpg" alt="Nylas Marketing Site: Scheduler page" style={{ aspectRatio: "4 / 3", objectFit: "cover", objectPosition: "top" }} />
         </FragFigure>
         <FragFigure tint={T} columns="1fr 1fr">
-          <Frag file="/marketing-site-email.jpg" alt="Nylas Marketing Site: Email product page" style={{ aspectRatio: "4 / 3", objectFit: "cover", objectPosition: "top" }} />
-          <Frag file="/Solutions Page.png" alt="Nylas Marketing Site: Solutions page" style={{ aspectRatio: "4 / 3", objectFit: "cover", objectPosition: "top" }} />
+          <Frag file="web/nylas-marketing-email.jpg" alt="Nylas Marketing Site: Email product page" style={{ aspectRatio: "4 / 3", objectFit: "cover", objectPosition: "top" }} />
+          <Frag file="web/nylas-marketing-solutions.jpg" alt="Nylas Marketing Site: Solutions page" style={{ aspectRatio: "4 / 3", objectFit: "cover", objectPosition: "top" }} />
         </FragFigure>
       </Wide>
 
@@ -186,12 +172,6 @@ export default function NylasPage() {
           We&rsquo;re now moving the Explorers onto the overview page, the front door, so trying the product is the first thing a new user encounters. And this time we&rsquo;re shipping it measurably: event tracking defined for every product before launch, rolled out in stages by organization, so we can read the actual effect instead of a before/after off a growth curve that&rsquo;s already steep.
         </P>
       </Section>
-
-      <Wide>
-        <FragFigure tint={T}>
-          <Frag file="nylas-overview-activation-steps.png" alt="Overview page with activation steps" ratio="16 / 9" />
-        </FragFigure>
-      </Wide>
 
       {/* Reflection */}
       <Section title="Reflection.">

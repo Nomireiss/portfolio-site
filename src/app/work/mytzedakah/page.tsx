@@ -1,5 +1,5 @@
 import { CaseMain, CaseHeader, Section, Wide, P, Bullets, Bullet, MoreWork } from "@/components/case";
-import { Frag, FragFigure, Evidence } from "@/components/Fragment";
+import { Evidence } from "@/components/Fragment";
 
 const T = "mytz" as const;
 
@@ -22,7 +22,7 @@ export default function MyTzedakahPage() {
       </CaseHeader>
 
       <Wide>
-        <Evidence tint={T} file="/MTF Cover.png" alt="MyTzedakah Platform Hero Shot" eager maxWidth="840px" />
+        <Evidence tint={T} file="web/mytz-hero.png" bare alt="MyTzedakah Platform Hero Shot" eager maxWidth="840px" />
       </Wide>
 
       {/* 01 The product */}
@@ -37,7 +37,7 @@ export default function MyTzedakahPage() {
       </Section>
 
       <Wide>
-        <Evidence tint={T} file="mytz-fund-view-full.png" alt="MyTzedakah fund view" />
+        <Evidence tint={T} file="/mtf-myfund.jpg" alt="MyTzedakah: Mobile Donation" />
       </Wide>
 
       {/* My role */}
@@ -61,12 +61,7 @@ export default function MyTzedakahPage() {
       </Section>
 
       <Wide>
-        <Evidence tint={T} file="mytz-choose-charities-full.png" alt="Choose charities flow" />
-        <FragFigure tint={T}>
-          <div style={{ maxWidth: 420, margin: "0 auto", width: "100%" }}>
-            <Frag file="mytz-charity-card.png" alt="Charity Spotlight card" ratio="3 / 4" />
-          </div>
-        </FragFigure>
+        <Evidence tint={T} file="web/mytz-mobile-create-fund.png" bare alt="Mobile Create Fund: In-App Discovery" />
       </Wide>
 
       {/* 03 P2P */}
@@ -83,11 +78,7 @@ export default function MyTzedakahPage() {
       </Section>
 
       <Wide>
-        <FragFigure tint={T}>
-          <div style={{ maxWidth: 560, margin: "0 auto", width: "100%" }}>
-            <Frag file="mytz-fundraiser-card.png" alt="P2P fundraiser card" ratio="4 / 5" />
-          </div>
-        </FragFigure>
+        <Evidence tint={T} file="web/mytz-zoe-fundraiser.png" bare alt="P2P Campaign Builder: Zoe Fundraiser" />
       </Wide>
 
       {/* 04 B2B */}
@@ -123,7 +114,7 @@ export default function MyTzedakahPage() {
       </Section>
 
       <Wide>
-        <Evidence tint={T} file="/Choose Amounts.jpg" alt="MyTzedakah: Choose Amounts" maxWidth="1000px" />
+        <Evidence tint={T} file="web/mytz-choose-amounts.jpg" alt="MyTzedakah: Choose Amounts" maxWidth="1000px" />
       </Wide>
 
       <MoreWork

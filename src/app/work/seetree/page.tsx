@@ -23,7 +23,7 @@ export default function SeeTreePage() {
 
       {/* Current hero, kept */}
       <Wide>
-        <Evidence tint={T} file="/Untitled design - 2026-04-22T155542.913.png" alt="SeeTree Platform Hero Shot" eager />
+        <Evidence tint={T} file="web/seetree-hero.png" bare alt="SeeTree Platform Hero Shot" eager />
       </Wide>
 
       {/* The problem */}
@@ -38,10 +38,6 @@ export default function SeeTreePage() {
           This is the classic agritech scaling problem: you have one technology platform, but the product needs to feel native in radically different industries.
         </P>
       </Section>
-
-      <Wide>
-        <Evidence tint={T} file="seetree-optimize-full.png" alt="SeeTree optimization view" />
-      </Wide>
 
       {/* My role */}
       <Section
@@ -119,11 +115,8 @@ export default function SeeTreePage() {
       <Wide>
         {/* Same system, two sectors: side by side rather than stacked */}
         <FragFigure tint={T} columns="1fr 1fr">
-          <Frag file="/Fruit Farms.png" alt="Fruit Farms" />
-          <Frag file="/Oil Palms.png" alt="Oil Palms" />
-        </FragFigure>
-        <FragFigure tint={T}>
-          <Frag file="seetree-bindweeds-thresholds.png" alt="Configurable bindweeds thresholds" ratio="16 / 9" />
+          <Frag file="web/seetree-fruit-farms.png" bare alt="Fruit Farms" />
+          <Frag file="web/seetree-oil-palms.png" bare alt="Oil Palms" />
         </FragFigure>
       </Wide>
 
@@ -138,9 +131,9 @@ export default function SeeTreePage() {
       </Section>
 
       <Wide>
-        <FragFigure tint={T} columns="3fr 2fr">
-          <Frag file="seetree-harvest-week.png" alt="Harvest planner, week view" ratio="4 / 3" />
-          <Frag file="seetree-schedule-modal.png" alt="Schedule mission modal" ratio="4 / 5" />
+        <FragFigure tint={T}>
+          <Frag file="web/seetree-forestry-2.png" bare alt="Tree Medical File Detail View" />
+          <Frag file="web/seetree-forest-4.jpg" alt="MapConnect GIS Redesign" />
         </FragFigure>
       </Wide>
 
@@ -156,7 +149,7 @@ export default function SeeTreePage() {
       </Section>
 
       <Wide>
-        <Evidence tint={T} file="/Widgets.png" alt="Impact: Field-to-Office Data Loop" maxWidth="1000px" />
+        <Evidence tint={T} file="web/seetree-widgets.png" bare alt="Impact: Field-to-Office Data Loop" maxWidth="1000px" />
       </Wide>
 
       <MoreWork

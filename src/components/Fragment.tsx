@@ -106,12 +106,13 @@ export function FragFigure({
 }
 
 /** Full-width evidence: the tinted field bleeds to the viewport edges; the image stays framed inside. */
-export function Evidence({ tint, file, alt, caption, maxWidth, eager }: { tint: Tint; file: string; alt: string; caption?: string; maxWidth?: string; eager?: boolean }) {
+/** bare: for transparent-background mockups, which sit on the field with no mount. */
+export function Evidence({ tint, file, alt, caption, maxWidth, eager, bare }: { tint: Tint; file: string; alt: string; caption?: string; maxWidth?: string; eager?: boolean; bare?: boolean }) {
   return (
     <figure style={{ margin: "clamp(48px, 7vw, 96px) 0" }}>
       <div className="field figure-bleed" data-tint={tint}>
         <div className="inner" style={maxWidth ? { maxWidth } : undefined}>
-          <Frag file={file} alt={alt} eager={eager} />
+          <Frag file={file} alt={alt} eager={eager} bare={bare} />
         </div>
       </div>
       {caption && (

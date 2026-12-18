@@ -63,7 +63,7 @@ export default function Home() {
           {paintings.map((p) => (
             <li key={p.file}>
               <figure style={{ margin: 0 }}>
-                <div className="field" data-tint="neutral" style={{ aspectRatio: "4 / 5" }}>
+                <div className="field" style={{ aspectRatio: "4 / 5" }}>
                   <Frag file={p.file} alt={p.alt} fill bare style={{ height: "100%", objectFit: "cover" }} />
                 </div>
                 <figcaption className="t-small" style={{ marginTop: 10 }}>Oil on canvas (detail), painted by me</figcaption>

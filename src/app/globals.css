@@ -21,10 +21,8 @@
   --link: #1C1C1C;
   --link-hover: #D4537E;
 
-  /* Project fields */
-  --tint-nylas: #E8ECF4;
-  --tint-seetree: #E9EFE4;
-  --tint-mytz: #ECE7F6;
+  /* Image containers: one warm cream on every page */
+  --field: #F5F2EC;
 
   /* Dark panels */
   --panel: #141414;
@@ -231,10 +229,9 @@
   position: relative;
   border-radius: var(--radius-frag);
   overflow: hidden;
+  background: var(--field);
 }
-.field[data-tint="nylas"] { background: var(--tint-nylas); }
-.field[data-tint="seetree"] { background: var(--tint-seetree); }
-.field[data-tint="mytz"] { background: var(--tint-mytz); }
+/* Neutral: text cards only (not image containers) */
 .field[data-tint="neutral"] { background: var(--ground); box-shadow: inset 0 0 0 1px var(--hairline); }
 
 /* The one shared mount for every fragment on a tinted field */
