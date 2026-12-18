@@ -49,11 +49,8 @@ const projects: Project[] = [
     oneLiner: "Agricultural IoT",
     href: "/work/seetree",
     tint: "seetree",
-    layers: [
-      { file: "seetree-map-missions.png", alt: "SeeTree map with active missions", box: { top: "10%", left: "6%", width: "52%", height: "71%" } },
-      { file: "seetree-bindweeds-widget.png", alt: "SeeTree bindweeds widget", box: { top: "8%", left: "66%", width: "22%", height: "60.4%" } },
-      { file: "seetree-field-activity.png", alt: "SeeTree field activity panel", box: { top: "62%", left: "42%", width: "26%", height: "29.7%" } },
-    ],
+    // Web-sized copy of seetree-optimize-full.png, centred on the field
+    cover: { file: "web/seetree-optimize.png", alt: "SeeTree bindweeds treatment mission with threshold settings" },
     outcomes: [
       "Adopted across six of eight new sectors.",
       "One system serving scouts in the field and managers at HQ.",
