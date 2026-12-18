@@ -272,7 +272,7 @@
 .placeholder.is-dark { background: var(--panel); color: var(--panel-text); outline-color: var(--panel-text-secondary); }
 
 /* Composition (homepage). Layers part 2 to 4px on hover (interaction 2). */
-.comp { aspect-ratio: 5 / 4; }
+.comp { aspect-ratio: 5 / 4; border-radius: 4px; }
 .comp .layer {
   position: absolute;
   transition: transform var(--dur) var(--ease);
