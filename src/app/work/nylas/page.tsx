@@ -72,7 +72,7 @@ export default function NylasPage() {
       </Section>
 
       <Wide>
-        <Evidence tint={T} file="/organization-settings.png" alt="Organization Settings" />
+        <Evidence tint={T} file="web/nylas-organization-settings.png" bare alt="Organization Settings" />
       </Wide>
 
       {/* 02 */}
@@ -102,7 +102,7 @@ export default function NylasPage() {
 
       {/* The solution: Explorers */}
       <Wide>
-        <Evidence tint={T} file="/explorers.jpg" alt="Product Explorers" />
+        <Evidence tint={T} file="web/nylas-explorers.png" bare alt="Product Explorers" />
       </Wide>
 
       {/* 03 */}
@@ -117,7 +117,7 @@ export default function NylasPage() {
       </Section>
 
       <Wide>
-        <Evidence tint={T} file="web/nylas-agent-accounts.jpg" alt="Agent Accounts" />
+        <Evidence tint={T} file="web/nylas-agent-accounts.png" bare alt="Agent Accounts" />
       </Wide>
 
       {/* 04 */}

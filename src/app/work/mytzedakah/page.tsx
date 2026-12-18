@@ -37,7 +37,7 @@ export default function MyTzedakahPage() {
       </Section>
 
       <Wide>
-        <Evidence tint={T} file="/mtf-myfund.jpg" alt="MyTzedakah: Mobile Donation" />
+        <Evidence tint={T} file="web/mytz-myfund.png" bare alt="MyTzedakah: Mobile Donation" />
       </Wide>
 
       {/* My role */}
@@ -114,7 +114,7 @@ export default function MyTzedakahPage() {
       </Section>
 
       <Wide>
-        <Evidence tint={T} file="web/mytz-choose-amounts.jpg" alt="MyTzedakah: Choose Amounts" maxWidth="1000px" />
+        <Evidence tint={T} file="web/mytz-choose-amounts.png" bare alt="MyTzedakah: Choose Amounts" maxWidth="1000px" />
       </Wide>
 
       <MoreWork

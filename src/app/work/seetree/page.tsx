@@ -68,7 +68,7 @@ export default function SeeTreePage() {
       </Section>
 
       <Wide>
-        <Evidence tint={T} file="/forestry-mobile-desktop.jpg" alt="Forestry, Mobile and Desktop" maxWidth="1000px" />
+        <Evidence tint={T} file="web/seetree-forestry-mobile-desktop.png" bare alt="Forestry, Mobile and Desktop" maxWidth="1000px" />
       </Wide>
 
       {/* 02 */}
@@ -82,7 +82,7 @@ export default function SeeTreePage() {
       </Section>
 
       <Wide>
-        <Evidence tint={T} file="/SeeTree Personas.jpg" alt="SeeTree Personas" maxWidth="1000px" />
+        <Evidence tint={T} file="web/seetree-personas.png" bare alt="SeeTree Personas" maxWidth="1000px" />
       </Wide>
 
       {/* 03 */}
@@ -133,7 +133,7 @@ export default function SeeTreePage() {
       <Wide>
         <FragFigure tint={T}>
           <Frag file="web/seetree-forestry-2.png" bare alt="Tree Medical File Detail View" />
-          <Frag file="web/seetree-forest-4.jpg" alt="MapConnect GIS Redesign" />
+          <Frag file="web/seetree-forest-4.png" bare alt="MapConnect GIS Redesign" />
         </FragFigure>
       </Wide>
 
