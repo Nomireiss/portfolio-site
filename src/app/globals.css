@@ -17,8 +17,9 @@
   --text: #1C1C1C;
   --text-secondary: #6E6A64;
 
-  /* Accent: one token shared by the stat numerals and link hover underlines */
-  --brand-accent: #C64570;
+  /* Accent: one token shared by the stat numerals and link hover underlines.
+     4.56:1 on --ground: large text, underlines or bold only, never regular body text. */
+  --brand-accent: #5774A6;
 
   /* Links */
   --link: #1C1C1C;
