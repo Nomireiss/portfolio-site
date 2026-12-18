@@ -11,7 +11,7 @@ export default function MyTzedakahPage() {
         title={<>Designing MyTzedakah:<br />a complete giving platform, end to end.</>}
         meta={[
           { label: "Company", value: "MyTzedakah" },
-          { label: "Role", value: "Sole Product Designer (end-to-end)" },
+          { label: "Role", value: "Product Designer (end-to-end)" },
           { label: "Scope", value: "Consumer mobile app, P2P fundraising, B2B white-label" },
           { label: "Year", value: "2020–2022" },
         ]}
