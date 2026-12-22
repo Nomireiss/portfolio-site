@@ -62,6 +62,14 @@ export default function AboutPage() {
                   I&rsquo;m a Toronto native, always on the hunt for the best coffee. When I have a sliver of free time, I love to paint. When I don&rsquo;t, I just daydream about what I would paint if I did.
                 </p>
 
+                {/* Prototyping in code (moved from the homepage) */}
+                <h2 style={{ fontFamily: INTER, fontSize: "1.25rem", fontWeight: 600, lineHeight: 1.3, color: "#1C1C1C", margin: "0 0 12px" }}>
+                  Prototyping in code
+                </h2>
+                <p style={{ fontFamily: INTER, fontSize: "1.05rem", lineHeight: 1.8, color: "#1C1C1C", margin: "0 0 40px", textWrap: "pretty" as const }}>
+                  I pressure-test specs with Claude before Figma, build working prototypes with Claude and Cursor, then bring them back into Figma for polish and accessibility passes.
+                </p>
+
                 {/* CTA */}
                 <a
                   href="/contact"

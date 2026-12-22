@@ -19,8 +19,8 @@ type Project = {
   tint: Tint;
   /** Max 3 fragments per composition. Omit when a single cover image fills the field. */
   layers?: [Layer, Layer, Layer];
-  /** A finished composite (its own background) that fills the field edge to edge. */
-  cover?: { file: string; alt: string };
+  /** A finished composite centred on the field: 94% wide by default, 85% when narrow. */
+  cover?: { file: string; alt: string; narrow?: boolean };
   outcomes: string[];
 };
 
@@ -49,8 +49,8 @@ const projects: Project[] = [
     oneLiner: "Agricultural IoT",
     href: "/work/seetree",
     tint: "seetree",
-    // Web-sized copy of seetree-optimize-full.png, centred on the field
-    cover: { file: "web/seetree-optimize.png", alt: "SeeTree bindweeds treatment mission with threshold settings" },
+    // Cut-out of public/Forest 4.jpg (white background removed), centred at 85% width
+    cover: { file: "web/seetree-forest-4.webp", alt: "SeeTree forestry app: five mobile screens, from block map and grid to injection report and tree details", narrow: true },
     outcomes: [
       "Adopted across six of eight new sectors.",
       "One system serving scouts in the field and managers at HQ.",
@@ -80,7 +80,15 @@ function Composition({ project }: { project: Project }) {
   return (
     <Link href={project.href} tabIndex={-1} aria-hidden="true" className="block">
       <div className="field comp" data-tint={project.tint}>
-        {project.cover && <Frag file={project.cover.file} alt={project.cover.alt} bare fill className="comp-cover" />}
+        {project.cover && (
+          <Frag
+            file={project.cover.file}
+            alt={project.cover.alt}
+            bare
+            fill
+            className={project.cover.narrow ? "comp-cover comp-cover-narrow" : "comp-cover"}
+          />
+        )}
         {project.layers?.map((layer, i) => (
           <div
             key={layer.file}

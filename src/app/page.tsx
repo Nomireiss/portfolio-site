@@ -1,38 +1,11 @@
 import Reveal from "@/components/Reveal";
 import SelectedWork from "@/components/home/SelectedWork";
-import { publicFileExists } from "@/components/Fragment";
 
 const stats = [
   { value: "+104%", label: "YoY subscriptions · Nylas" },
   { value: "6 of 8", label: "New sectors adopted · SeeTree" },
   { value: "6 years", label: "Sole designer, end to end" },
 ];
-
-/*
-  Tools shown above "Prototyping in code". Logos load from public/logos/<slug>.svg (or .png).
-  Until a file is there, its square shows a labeled placeholder; dropping the file in needs no code change.
-*/
-const tools = [
-  { slug: "claude", name: "Claude" },
-  { slug: "cursor", name: "Cursor" },
-  { slug: "figma", name: "Figma" },
-];
-
-function ToolLogo({ slug, name }: { slug: string; name: string }) {
-  const src = [`/logos/${slug}.svg`, `/logos/${slug}.png`].find(publicFileExists);
-  return (
-    <li className="tool-logo" title={name}>
-      {src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={name} />
-      ) : (
-        <span role="img" aria-label={`Missing logo: ${name}`} data-missing-asset={`/logos/${slug}.svg`} className="tool-logo-missing">
-          {name}
-        </span>
-      )}
-    </li>
-  );
-}
 
 export default function Home() {
   return (
@@ -67,23 +40,7 @@ export default function Home() {
         </dl>
       </Reveal>
 
-      {/* 3. Craft */}
-      <Reveal as="section" className="container-site" style={{ marginBottom: "clamp(80px, 12vw, 160px)" }}>
-        <h2 className="sr-only">Craft</h2>
-        <div className="field" data-tint="neutral" style={{ padding: "clamp(24px, 4vw, 48px)" }}>
-          <ul aria-label="Tools" className="tool-logos">
-            {tools.map((t) => (
-              <ToolLogo key={t.slug} {...t} />
-            ))}
-          </ul>
-          <h3 className="t-lead" style={{ fontFamily: "var(--font-sans)", margin: "0 0 12px" }}>Prototyping in code</h3>
-          <p className="t-body" style={{ maxWidth: "68ch", margin: 0 }}>
-            I pressure-test specs with Claude before Figma, build working prototypes with Claude and Cursor, then bring them back into Figma for polish and accessibility passes.
-          </p>
-        </div>
-      </Reveal>
-
-      {/* 4. Selected work */}
+      {/* 3. Selected work */}
       <SelectedWork />
     </main>
   );
