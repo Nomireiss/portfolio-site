@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <main>
       {/* 1. Hero */}
-      <Reveal as="header" className="container-site" style={{ paddingTop: "clamp(56px, 10vw, 144px)", paddingBottom: "clamp(56px, 8vw, 112px)" }}>
+      <Reveal as="header" className="container-site" style={{ paddingTop: "clamp(32px, 4vw, 56px)", paddingBottom: "clamp(32px, 4vw, 56px)" }}>
         <div className="hero-grid">
           <div>
             <h1 className="t-display md:max-w-[16ch]" style={{ margin: "0 0 28px" }}>
@@ -27,7 +27,7 @@ export default function Home() {
       </Reveal>
 
       {/* 2. Stat strip */}
-      <Reveal as="section" className="container-site" style={{ marginBottom: "clamp(80px, 12vw, 160px)" }}>
+      <Reveal as="section" className="container-site" style={{ marginBottom: "clamp(48px, 4.5vw, 64px)" }}>
         <h2 className="sr-only">At a glance</h2>
         <dl
           className="grid grid-cols-1 md:grid-cols-3"

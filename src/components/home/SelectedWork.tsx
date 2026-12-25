@@ -106,7 +106,7 @@ function Composition({ project }: { project: Project }) {
 export default function SelectedWork() {
   return (
     <div id="work" className="container-site" style={{ scrollMarginTop: 24 }}>
-      <h2 className="t-eyebrow" style={{ marginBottom: "clamp(32px, 5vw, 56px)" }}>
+      <h2 className="t-eyebrow" style={{ marginBottom: "clamp(20px, 2.5vw, 32px)" }}>
         Selected work
       </h2>
       <div style={{ display: "flex", flexDirection: "column", gap: "clamp(80px, 12vw, 160px)" }}>
