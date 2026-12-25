@@ -30,9 +30,9 @@ export default function SeeTreePage() {
 
       {/* The problem */}
       <Reveal as="section" style={{ marginTop: "clamp(72px, 10vw, 128px)" }}>
-        <h2 className="t-h2" style={{ marginBottom: 28 }}>The problem.</h2>
         <div className="seetree-problem">
           <div>
+            <h2 className="t-h2" style={{ marginBottom: 28 }}>The problem.</h2>
             <P>
               SeeTree gives farmers individual tree-level intelligence: drone imagery, sensor data, ground observations, and ML-driven health analysis, all stitched into a per-tree &ldquo;medical file.&rdquo; The technology was powerful. The product experience was struggling to keep up with the company&rsquo;s growth.
             </P>

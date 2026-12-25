@@ -1,7 +1,7 @@
 /* The SeeTree case study's "The problem." section only */
 .seetree-problem { display: grid; gap: 40px; }
 @media (min-width: 900px) {
-  .seetree-problem { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 5vw, 80px); align-items: center; }
+  .seetree-problem { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 5vw, 80px); align-items: center; }
 }
 
 .seetree-drawing {
@@ -43,8 +43,5 @@
 /* Tailwind also has a .hidden class (display: none); here the name means the dotted line behind each layer */
 .seetree-drawing .hidden { display: inline; }
 
-/* A little smaller than its column. Phones keep the full width so the labels stay readable. */
+/* The text gets the wider column and the drawing fills the narrower one, as in the Nylas problem section */
 .seetree-problem .seetree-drawing { max-width: 560px; justify-self: center; }
-@media (min-width: 900px) {
-  .seetree-problem .seetree-drawing { width: 86%; justify-self: end; }
-}
