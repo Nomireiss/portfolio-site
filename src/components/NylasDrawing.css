@@ -1,0 +1,52 @@
+/* The Nylas case study's "The problem behind the dashboard." section only */
+.nylas-problem { display: grid; gap: 40px; }
+@media (min-width: 900px) {
+  .nylas-problem { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 5vw, 80px); align-items: center; }
+}
+
+.nylas-drawing {
+  --ink: #17161a; --soft: #66636c; --line: #8b8893; --pale: #c4c2ca; --hot: #2450ff; --paper: var(--ground);
+  display: block; width: 100%; height: auto; font-family: inherit;
+}
+.nylas-drawing path, .nylas-drawing circle { fill: none; stroke: var(--line); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nylas-drawing .grid path { stroke: var(--ink); stroke-width: 1; opacity: .035; }
+.nylas-drawing .plane, .nylas-drawing .node { fill: var(--paper); }
+.nylas-drawing .mesh { stroke: var(--ink); stroke-width: 1; opacity: .09; }
+.nylas-drawing .rule { stroke: var(--pale); stroke-width: 1.5; }
+.nylas-drawing .thread { stroke: var(--hot); stroke-width: 2.8; }
+.nylas-drawing .hidden { stroke: var(--hot); stroke-dasharray: 1 8; opacity: .7; }
+.nylas-drawing .dot { fill: var(--hot); }
+.nylas-drawing .tree { fill: #e4eaff; stroke: var(--hot); stroke-width: 2.6; }
+.nylas-drawing .node.hot { stroke: var(--hot); stroke-width: 2.6; }
+.nylas-drawing .box { fill: var(--paper); stroke: var(--line); stroke-width: 1.8; }
+.nylas-drawing .thread-s { stroke: var(--hot); stroke-width: 2.6; }
+.nylas-drawing .lattice circle { fill: var(--pale); stroke: none; }
+.nylas-drawing .dot { stroke: var(--hot); }
+.nylas-drawing .end { text-anchor: end; }
+.nylas-drawing .stub { stroke: var(--pale); stroke-width: 2; stroke-dasharray: 9 10; }
+.nylas-drawing .stop { stroke: var(--pale); stroke-width: 2; }
+.nylas-drawing text { fill: var(--ink); font-size: 34px; font-weight: 400; letter-spacing: -.012em; }
+.nylas-drawing .label { fill: var(--soft); }
+.nylas-drawing text.hot { fill: var(--hot); font-weight: 500; }
+
+/* Plays once. Without JavaScript, or with reduced motion, the finished drawing shows. */
+@media (prefers-reduced-motion: no-preference) {
+  .nylas-drawing.will-draw .thread { stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: butt; }
+  .nylas-drawing.will-draw :is(.hidden, .node.hot, .dot, .stub, .stop, .show) { opacity: 0; }
+  .nylas-drawing.is-drawing .thread { animation: nyd-draw .4s linear var(--d, 0s) forwards; }
+  .nylas-drawing.is-drawing .thread.long { animation-duration: .9s; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  .nylas-drawing.is-drawing :is(.node.hot, .dot, .stub, .stop, .show) { animation: nyd-show .35s ease-out var(--d, 0s) forwards; }
+  .nylas-drawing.is-drawing .hidden { animation: nyd-show-hidden .35s ease-out var(--d, 0s) forwards; }
+}
+@keyframes nyd-draw { to { stroke-dashoffset: 0; } }
+@keyframes nyd-show { to { opacity: 1; } }
+@keyframes nyd-show-hidden { to { opacity: .7; } }
+
+/* Tailwind also has a .hidden class (display: none); here the name means the dotted line behind a layer */
+.nylas-drawing .hidden { display: inline; }
+
+/* A little smaller than its column, to match the SeeTree drawing. Phones keep the full width. */
+.nylas-problem .nylas-drawing { max-width: 560px; justify-self: center; }
+@media (min-width: 900px) {
+  .nylas-problem .nylas-drawing { width: 86%; justify-self: end; }
+}

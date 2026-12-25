@@ -1,5 +1,7 @@
 import { CaseMain, CaseHeader, Impact, Section, Wide, P, Bullets, Bullet, MoreWork } from "@/components/case";
 import { Evidence } from "@/components/Fragment";
+import Reveal from "@/components/Reveal";
+import NylasDrawing from "@/components/NylasDrawing";
 
 const T = "nylas" as const;
 
@@ -26,24 +28,30 @@ export default function NylasPage() {
       </Wide>
 
       {/* The problem */}
-      <Section title={<>The problem behind<br />the dashboard.</>}>
-        <P>
-          Nylas sells developer infrastructure for email, calendar, and contacts. The product is powerful, but the path from sign-up to a production-ready integration was costing the company customers, and we could see it in the funnel.
-        </P>
-        <P>When I started, three things were breaking the developer journey:</P>
-        <Bullets>
-          <Bullet label="Onboarding had no feedback loop.">
-            New users completed setup steps without understanding why those steps mattered or whether they were working. Success was invisible until the very end.
-          </Bullet>
-          <Bullet label="Time-to-value in the Sandbox was long.">
-            To see the API actually do anything, developers had to leave the dashboard, set up their own terminal environment, and write code against our docs. The &ldquo;aha&rdquo; moment lived outside our product.
-          </Bullet>
-          <Bullet label="Sandbox and Production were two different products.">
-            They looked different, asked for different setup steps, and didn&rsquo;t share configuration. Worse: the moment a developer tried to move to Production, they hit Google&rsquo;s OAuth verification process for the first time: a multi-week gauntlet they had no idea was coming. Launches slipped by weeks. Some never happened.
-          </Bullet>
-        </Bullets>
-        <P strong>This wasn&rsquo;t a UI problem. It was a product architecture problem dressed up as a UI problem.</P>
-      </Section>
+      <Reveal as="section" style={{ marginTop: "clamp(72px, 10vw, 128px)" }}>
+        <h2 className="t-h2" style={{ marginBottom: 28 }}>The problem behind<br />the dashboard.</h2>
+        <div className="nylas-problem">
+          <div>
+            <P>
+              Nylas sells developer infrastructure for email, calendar, and contacts. The product is powerful, but the path from sign-up to a production-ready integration was costing the company customers, and we could see it in the funnel.
+            </P>
+            <P>When I started, three things were breaking the developer journey:</P>
+            <Bullets>
+              <Bullet label="Onboarding had no feedback loop.">
+                New users completed setup steps without understanding why those steps mattered or whether they were working. Success was invisible until the very end.
+              </Bullet>
+              <Bullet label="Time-to-value in the Sandbox was long.">
+                To see the API actually do anything, developers had to leave the dashboard, set up their own terminal environment, and write code against our docs. The &ldquo;aha&rdquo; moment lived outside our product.
+              </Bullet>
+              <Bullet label="Sandbox and Production were two different products.">
+                They looked different, asked for different setup steps, and didn&rsquo;t share configuration. Worse: the moment a developer tried to move to Production, they hit Google&rsquo;s OAuth verification process for the first time: a multi-week gauntlet they had no idea was coming. Launches slipped by weeks. Some never happened.
+              </Bullet>
+            </Bullets>
+            <P strong>This wasn&rsquo;t a UI problem. It was a product architecture problem dressed up as a UI problem.</P>
+          </div>
+          <NylasDrawing />
+        </div>
+      </Reveal>
 
       <Wide>
         <Evidence tint={T} file="web/nylas-new-and-old.png" bare alt="New and Old Dashboard Comparison" />
