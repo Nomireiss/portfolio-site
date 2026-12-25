@@ -10,7 +10,7 @@ const stats = [
 
 export default function Home() {
   return (
-    // Clip sideways only, so a dragged blob can't widen the page but can still pass over the stats
+    // Clip sideways only, so the blob's oversized canvas can't widen the page
     <main style={{ overflowX: "clip" }}>
       {/* 1. Hero */}
       <Reveal as="header" className="container-site" style={{ paddingTop: "clamp(32px, 4vw, 56px)", paddingBottom: "clamp(32px, 4vw, 56px)" }}>
@@ -28,7 +28,7 @@ export default function Home() {
       </Reveal>
 
       {/* 2. Stat strip */}
-      <Reveal as="section" className="container-site above-blob" style={{ marginBottom: "clamp(48px, 4.5vw, 64px)" }}>
+      <Reveal as="section" className="container-site" style={{ marginBottom: "clamp(48px, 4.5vw, 64px)" }}>
         <h2 className="sr-only">At a glance</h2>
         <dl
           className="grid grid-cols-1 md:grid-cols-3"

@@ -1,22 +1,22 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { createInkBloom } from "./inkBloom";
 
 /**
  * Decorative gradient blob for the hero, drawn live in WebGL.
  * The outline is a circle bent by slow waves and noise. Its edge is firmer at the top and dissolves
  * towards the bottom, with violet, magenta, rose and coral drifting inside. It morphs continuously.
- * Hover: it leans towards the pointer and turns blue and green. Drag: it follows on a long,
- * soft leash, stretches with speed and springs home on release. Click or tap: it squishes.
- * Under reduced motion it draws one still frame and ignores the pointer.
+ * Hover (or tap): it leans towards the pointer, then bursts and floods the page with liquid ink that
+ * the pointer stirs; see inkBloom. Under reduced motion it draws one still frame and ignores the pointer.
  */
 const VERT = `
 attribute vec2 pos;
 varying vec2 vPos;
 void main() { vPos = pos; gl_Position = vec4(pos, 0.0, 1.0); }`;
 
-// The canvas is larger than the layout box so a stretched blob never meets its edge
-const OVERSCAN = 1.5;
+// The canvas is larger than the layout box so a leaning blob never meets its edge
+const OVERSCAN = 1.3;
 const SPACE = 1.04 * OVERSCAN;
 
 const FRAG = `
@@ -25,8 +25,7 @@ varying vec2 vPos;
 uniform float t;
 uniform vec2 m;      // pointer, in blob space
 uniform float hover; // 0 to 1
-uniform vec2 pull;   // drag velocity: direction and amount of stretch
-uniform float poke;  // squish from a click
+uniform float poke;  // springy squish
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float noise(vec2 p) {
   vec2 i = floor(p), f = fract(p);
@@ -36,12 +35,6 @@ float noise(vec2 p) {
 void main() {
   // Bend space so the outline and the colours flow together
   vec2 q = vPos * ${SPACE.toFixed(3)};
-  float s = length(pull);
-  if (s > 0.001) {
-    vec2 d = pull / s;
-    float along = dot(q, d);
-    q = d * along / (1.0 + s) + (q - d * along) * (1.0 + 0.6 * s);
-  }
   float lm = length(m);
   q += 0.11 * vec2(noise(q * 1.5 + vec2(t * 0.22, 3.0)), noise(q * 1.5 + vec2(7.0, -t * 0.19)));
   float th = atan(q.y, q.x);
@@ -66,15 +59,6 @@ void main() {
   vec2 c2 = vec2(0.40 + 0.10 * cos(t * 0.37), 0.06 + 0.20 * sin(t * 0.45));
   vec2 d2 = q - c2;
   col = mix(col, coral, 0.75 * exp(-dot(d2, d2) / 0.07));
-  // Hover palette: green rim, teal body, blue core, mint glow. It floods outwards from the pointer
-  // until nothing of the pink is left.
-  vec2 dm = q - m;
-  float wash = smoothstep(0.0, 0.55, hover * 1.95 - length(dm) * 0.65);
-  vec3 alt = mix(vec3(0.16, 0.88, 0.48), vec3(0.00, 0.74, 0.78), smoothstep(0.04, 0.40, depth));
-  alt = mix(alt, vec3(0.08, 0.28, 1.00), exp(-dot(d1, d1) / 0.22));
-  alt = mix(alt, vec3(0.45, 0.98, 0.55), 0.80 * exp(-dot(dm, dm) / 0.09));
-  col = mix(col, alt, wash);
-  blush = mix(blush, vec3(0.70, 0.95, 1.00), wash);
   // One translucent fold: a soft crease on its left, fading out to the right
   float f = q.x - 0.06 + 0.20 * sin(q.y * 2.4 + t * 0.45);
   float fold = smoothstep(-0.05, 0.10, f) * exp(-max(f, 0.0) * 3.2) * smoothstep(0.32, -0.40, q.y);
@@ -117,13 +101,13 @@ export default function HeroBlob({ className = "" }: { className?: string }) {
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const uni = (name: string) => gl.getUniformLocation(program, name);
-    const tLoc = uni("t"), mLoc = uni("m"), hoverLoc = uni("hover"), pullLoc = uni("pull"), pokeLoc = uni("poke");
+    const tLoc = uni("t"), mLoc = uni("m"), hoverLoc = uni("hover"), pokeLoc = uni("poke");
 
-    // Pointer state. Positions are CSS px from the blob's home; goals are what the smoothed values chase.
-    let over = false, dragging = false, startX = 0, startY = 0;
-    let hover = 0, mx = 0, my = 0, goalMx = 0, goalMy = 0;
-    let x = 0, y = 0, vx = 0, vy = 0, goalX = 0, goalY = 0;
-    let sx = 0, sy = 0, poke = 0, vPoke = 0;
+    // The pointer in blob space; the smoothed values chase the goals
+    let over = false, armed = true, dwell = 0;
+    let hover = 0, mx = 0, my = 0, goalMx = 0, goalMy = 0, poke = 0, vPoke = 0;
+    // After it drains away under a resting pointer, the pointer has to leave before it can reopen
+    const bloom = createInkBloom(body, () => { armed = !over; vPoke -= 7; });
 
     let time = 0, last = 0, raf = 0, visible = false;
     const draw = () => {
@@ -131,49 +115,39 @@ export default function HeroBlob({ className = "" }: { className?: string }) {
       gl.uniform1f(tLoc, time);
       gl.uniform2f(mLoc, mx, my);
       gl.uniform1f(hoverLoc, hover);
-      gl.uniform2f(pullLoc, sx, sy);
       gl.uniform1f(pokeLoc, poke);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const step = (dt: number) => {
       const ease = 1 - Math.exp(-dt * 7);
-      hover += ((over || dragging ? 1 : 0) - hover) * (1 - Math.exp(-dt * 4));
+      hover += ((over ? 1 : 0) - hover) * (1 - Math.exp(-dt * 4));
       mx += (goalMx - mx) * ease;
       my += (goalMy - my) * ease;
-      // Tight spring while held, loose and wobbly once released. Small sub-steps keep it stable.
-      const k = dragging ? 260 : 90, c = dragging ? 26 : 7.5;
+      // Small sub-steps keep the spring stable
       for (let i = 0; i < 4; i++) {
-        const h = dt / 4;
-        vx += ((goalX - x) * k - vx * c) * h;
-        vy += ((goalY - y) * k - vy * c) * h;
-        x += vx * h;
-        y += vy * h;
-        vPoke += (-poke * 170 - vPoke * 9) * h;
-        poke += vPoke * h;
+        vPoke += ((-poke * 170 - vPoke * 9) * dt) / 4;
+        poke += (vPoke * dt) / 4;
       }
-      // Stretch follows speed, capped so it stays a blob
-      const speed = Math.hypot(vx, vy), amount = Math.min(speed / 2600, 0.32);
-      sx += ((speed ? (vx / speed) * amount : 0) - sx) * ease;
-      sy += ((speed ? (-vy / speed) * amount : 0) - sy) * ease;
-      body.style.transform = Math.abs(x) + Math.abs(y) + speed < 0.05 ? "" : `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
     };
     const frame = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 0.05);
+      const dt = Math.max(0, Math.min((now - last) / 1000, 0.05));
       time += dt;
       last = now;
       step(dt);
       draw();
-      // Off screen it may stop, but only once it is back home and not being held
-      if (visible || dragging || body.style.transform) raf = requestAnimationFrame(frame);
+      raf = requestAnimationFrame(frame);
     };
+    // Animate only while on screen
     const update = () => {
-      if (!visible && !motion.matches) return;
       cancelAnimationFrame(raf);
-      if (!motion.matches) {
+      if (motion.matches) {
+        bloom.close();
+        draw();
+      } else if (visible) {
         last = performance.now();
         raf = requestAnimationFrame(frame);
-      } else draw();
+      }
     };
 
     const aim = (e: PointerEvent) => {
@@ -183,50 +157,27 @@ export default function HeroBlob({ className = "" }: { className?: string }) {
       const len = Math.hypot(goalMx, goalMy);
       if (len > 1) { goalMx /= len; goalMy /= len; }
     };
+    const burst = () => {
+      window.clearTimeout(dwell);
+      if (!motion.matches && armed) bloom.open();
+    };
     const onEnter = (e: PointerEvent) => {
       if (motion.matches) return;
       aim(e);
-      // Start the glow at the pointer instead of sweeping in from the last exit
+      // Start leaning from where the pointer came in, not from where it last left
       if (hover < 0.05) { mx = goalMx; my = goalMy; }
       over = true;
+      if (bloom.isOpen() || e.pointerType === "touch") return;
+      vPoke += 5;
+      // A short wait, so just passing over on the way to the menu doesn't set it off
+      dwell = window.setTimeout(burst, 220);
     };
-    const onLeave = () => { over = false; };
-    const onDown = (e: PointerEvent) => {
-      if (motion.matches || e.button !== 0) return;
-      aim(e);
-      dragging = true;
-      startX = e.clientX - x;
-      startY = e.clientY - y;
-      goalX = x;
-      goalY = y;
-      vPoke += 9;
-      hit.setPointerCapture(e.pointerId);
-      hit.style.cursor = "grabbing";
-    };
-    const onMove = (e: PointerEvent) => {
-      if (motion.matches) return;
-      aim(e);
-      if (!dragging) return;
-      // A soft leash: the further it is pulled, the more it resists
-      const dx = e.clientX - startX, dy = e.clientY - startY;
-      const reach = Math.max(window.innerWidth, window.innerHeight) * 1.3;
-      const give = reach / (reach + Math.hypot(dx, dy) * 0.5);
-      goalX = dx * give;
-      goalY = dy * give;
-    };
-    const onUp = (e: PointerEvent) => {
-      if (!dragging) return;
-      dragging = false;
-      goalX = goalY = 0;
-      if (e.pointerType !== "mouse") over = false;
-      hit.style.cursor = "";
-    };
+    const onLeave = () => { over = false; armed = true; window.clearTimeout(dwell); };
+    const onClick = () => { armed = true; burst(); };
     hit.addEventListener("pointerenter", onEnter);
+    hit.addEventListener("pointermove", aim);
     hit.addEventListener("pointerleave", onLeave);
-    hit.addEventListener("pointerdown", onDown);
-    hit.addEventListener("pointermove", onMove);
-    hit.addEventListener("pointerup", onUp);
-    hit.addEventListener("pointercancel", onUp);
+    hit.addEventListener("click", onClick);
 
     const ro = new ResizeObserver(() => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -236,7 +187,7 @@ export default function HeroBlob({ className = "" }: { className?: string }) {
     });
     ro.observe(canvas);
     const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); });
-    io.observe(body.parentElement!); // the layout box, which stays put while the blob is dragged
+    io.observe(canvas);
     motion.addEventListener("change", update);
 
     return () => {
@@ -245,11 +196,11 @@ export default function HeroBlob({ className = "" }: { className?: string }) {
       io.disconnect();
       motion.removeEventListener("change", update);
       hit.removeEventListener("pointerenter", onEnter);
+      hit.removeEventListener("pointermove", aim);
       hit.removeEventListener("pointerleave", onLeave);
-      hit.removeEventListener("pointerdown", onDown);
-      hit.removeEventListener("pointermove", onMove);
-      hit.removeEventListener("pointerup", onUp);
-      hit.removeEventListener("pointercancel", onUp);
+      hit.removeEventListener("click", onClick);
+      window.clearTimeout(dwell);
+      bloom.destroy();
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
     };
@@ -258,7 +209,7 @@ export default function HeroBlob({ className = "" }: { className?: string }) {
   // The canvas is out of flow so its buffer size can never feed back into the layout
   return (
     <div aria-hidden="true" className={className} style={{ position: "relative" }}>
-      <div ref={bodyRef} style={{ position: "absolute", inset: `${-50 * (OVERSCAN - 1)}%` }}>
+      <div ref={bodyRef} style={{ position: "absolute", inset: `${-50 * (OVERSCAN - 1)}%`, transition: "opacity 450ms ease" }}>
         <canvas ref={ref} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }} />
         {/* Round hit area, so the empty corners around the blob stay inert */}
         <div ref={hitRef} className="hero-blob-hit" />

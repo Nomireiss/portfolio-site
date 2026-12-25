@@ -115,7 +115,7 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    background: var(--ground);
+    /* No background here: html has it, so the hero ink (z-index -1) can show behind the content */
     color: var(--text);
     font-family: var(--font-sans);
     font-size: 1rem;
@@ -316,16 +316,24 @@
 
 /* Homepage hero: copy on the left, gradient blob on the right; stacked on phones */
 .hero-grid { display: grid; gap: 24px; }
-/* Text stays in front when the blob is dragged across the page */
-.hero-grid > :first-child, .above-blob { position: relative; z-index: 1; }
+/* The headline stays in front of the blob's soft edge */
+.hero-grid > :first-child { position: relative; z-index: 1; }
 .hero-blob { display: block; width: min(100%, 280px); aspect-ratio: 1; margin: -20px auto; pointer-events: none; }
-/* pan-y keeps vertical page scrolling working when a touch starts on the blob */
-.hero-blob-hit { position: absolute; inset: 25%; border-radius: 50%; pointer-events: auto; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; }
+.hero-blob-hit { position: absolute; inset: 21%; border-radius: 50%; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) { .hero-blob-hit { cursor: auto; } }
 @media (min-width: 768px) {
   .hero-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px; align-items: center; }
   .hero-blob { width: 116%; margin: -80px -8%; }
 }
+
+/* While the hero ink fills the page, text and lines turn white. Registering the colours lets them fade. */
+@property --text { syntax: "<color>"; inherits: true; initial-value: #1C1C1C; }
+@property --text-secondary { syntax: "<color>"; inherits: true; initial-value: #6E6A64; }
+@property --link { syntax: "<color>"; inherits: true; initial-value: #1C1C1C; }
+@property --brand-accent { syntax: "<color>"; inherits: true; initial-value: #5774A6; }
+@property --hairline { syntax: "<color>"; inherits: true; initial-value: #E6E6EB; }
+html { transition: --text 320ms ease, --text-secondary 320ms ease, --link 320ms ease, --brand-accent 320ms ease, --hairline 320ms ease; }
+html.ink-open { --text: #FFFFFF; --text-secondary: #FFFFFF; --link: #FFFFFF; --brand-accent: #FFFFFF; --hairline: rgba(255, 255, 255, 0.35); }
 
 /* Section reveal (interaction 4) */
 .reveal { opacity: 0; transform: translateY(8px); transition: opacity 280ms var(--ease), transform 280ms var(--ease); }
