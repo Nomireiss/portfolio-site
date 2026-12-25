@@ -62,7 +62,7 @@ function ImagePlaceholder({ label, aspectRatio = "16/9" }: { label?: string; asp
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
-      border: "1px solid #EAE8E2",
+      border: "1px solid var(--hairline)",
       margin: "40px 0",
     }}>
       <span style={{ fontFamily: INTER, fontSize: "0.7rem", color: "#6E6A64" }}>
@@ -76,7 +76,7 @@ function ImagePlaceholder({ label, aspectRatio = "16/9" }: { label?: string; asp
 
 function SidebarComment({ label, mention, children }: { label: string; mention?: string; children: React.ReactNode }) {
   return (
-    <div style={{ borderLeft: "2px solid #EAE8E2", paddingLeft: "16px" }}>
+    <div style={{ borderLeft: "2px solid var(--hairline)", paddingLeft: "16px" }}>
       <p style={{ fontFamily: INTER, fontSize: "0.82rem", fontWeight: 500, letterSpacing: "0.12em", color: "#6E6A64", textTransform: "uppercase", marginBottom: "10px" }}>
         {label}
       </p>
@@ -106,7 +106,7 @@ function SectionGrid({ main, sidebar }: { main: React.ReactNode; sidebar: React.
 }
 
 function Divider() {
-  return <div style={{ borderTop: "1px solid #EAE8E2", margin: "72px 0" }} />;
+  return <div style={{ borderTop: "1px solid var(--hairline)", margin: "72px 0" }} />;
 }
 
 /* ─── Page ────────────────────────────────────────────────────── */
@@ -155,8 +155,8 @@ export default function ShyMamaPage() {
 
             {/* Metadata row */}
             <div style={{
-              borderTop: "1px solid #EAE8E2",
-              borderBottom: "1px solid #EAE8E2",
+              borderTop: "1px solid var(--hairline)",
+              borderBottom: "1px solid var(--hairline)",
               paddingTop: "20px",
               paddingBottom: "20px",
             }} className="grid grid-cols-2 md:grid-cols-4">
@@ -230,7 +230,7 @@ export default function ShyMamaPage() {
                 </BulletItem>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginTop: "12px" }}>
                   {["Ergonomic Audit: Thumb Zone Map", "Subscription Flow: Checkout Redesign"].map(l => (
-                    <div key={l} style={{ aspectRatio: "4/3", background: "var(--ground)", borderRadius: "10px", border: "1px solid #EAE8E2", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <div key={l} style={{ aspectRatio: "4/3", background: "var(--ground)", borderRadius: "10px", border: "1px solid var(--hairline)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       <span style={{ fontFamily: INTER, fontSize: "0.65rem", color: "#6E6A64", textAlign: "center", padding: "0 12px" }}>{l}</span>
                     </div>
                   ))}
@@ -320,7 +320,7 @@ export default function ShyMamaPage() {
           </section>
 
           {/* ── MORE WORK ────────────────────────────────────── */}
-          <section style={{ borderTop: "1px solid #EAE8E2", paddingTop: "64px", paddingBottom: "120px" }}>
+          <section style={{ borderTop: "1px solid var(--hairline)", paddingTop: "64px", paddingBottom: "120px" }}>
             <p style={{ fontFamily: MONA, fontSize: "0.78rem", fontWeight: 400, letterSpacing: "0.12em", color: "#6E6A64", textTransform: "uppercase", marginBottom: "32px" }}>
               More Work
             </p>

@@ -7,7 +7,7 @@ const MONA = "var(--font-sans)";
 const INTER = "var(--font-sans)";
 
 function Divider() {
-  return <div className="my-10 md:my-[72px]" style={{ borderTop: "1px solid #EAE8E2" }} />;
+  return <div className="my-10 md:my-[72px]" style={{ borderTop: "1px solid var(--hairline)" }} />;
 }
 
 export default function AboutPage() {

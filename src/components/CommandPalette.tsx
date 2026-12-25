@@ -210,7 +210,7 @@ export default function CommandPalette() {
         style={{
           width: "100%", maxWidth: "560px", margin: "0 16px",
           backgroundColor: "#FFFFFF",
-          border: "1px solid #EAE8E2",
+          border: "1px solid var(--hairline)",
           borderRadius: "12px",
           boxShadow: "0 24px 64px rgba(28,28,28,0.18), 0 4px 16px rgba(28,28,28,0.08)",
           overflow: "hidden",
@@ -220,7 +220,7 @@ export default function CommandPalette() {
         <div style={{
           display: "flex", alignItems: "center", gap: "12px",
           padding: "16px 20px",
-          borderBottom: filtered.length > 0 ? "1px solid #EAE8E2" : "none",
+          borderBottom: filtered.length > 0 ? "1px solid var(--hairline)" : "none",
         }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6A64" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
             <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
@@ -238,7 +238,7 @@ export default function CommandPalette() {
           />
           <kbd style={{
             fontFamily: MONO, fontSize: "10px", color: "#6E6A64",
-            border: "1px solid #EAE8E2", borderRadius: "4px",
+            border: "1px solid var(--hairline)", borderRadius: "4px",
             padding: "2px 6px", flexShrink: 0,
           }}>
             ESC
@@ -308,7 +308,7 @@ export default function CommandPalette() {
 
         {/* Footer hint */}
         <div style={{
-          borderTop: "1px solid #EAE8E2",
+          borderTop: "1px solid var(--hairline)",
           padding: "10px 20px",
           display: "flex", gap: "16px", alignItems: "center",
         }}>
@@ -321,7 +321,7 @@ export default function CommandPalette() {
               {keys.map(k => (
                 <kbd key={k} style={{
                   fontFamily: MONO, fontSize: "10px", color: "#6E6A64",
-                  border: "1px solid #EAE8E2", borderRadius: "3px",
+                  border: "1px solid var(--hairline)", borderRadius: "3px",
                   padding: "1px 5px",
                 }}>
                   {k}
