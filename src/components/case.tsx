@@ -50,7 +50,10 @@ export function Impact({ label = "Headline impact", children }: { label?: string
   );
 }
 
-/** A prose section. Text measure is capped for reading; figures inside can be wider. */
+/**
+ * A prose section. From 900px the heading sits on the left and the text on the right, in the same columns as
+ * the drawing sections. With an aside, heading and text stay together on the left and the aside goes right.
+ */
 export function Section({
   eyebrow,
   title,
@@ -62,19 +65,35 @@ export function Section({
   children: React.ReactNode;
   aside?: React.ReactNode;
 }) {
-  return (
-    <Reveal as="section" style={{ marginTop: "clamp(72px, 10vw, 128px)" }}>
-      <div className={aside ? "grid grid-cols-1 lg:grid-cols-12" : undefined} style={aside ? { gap: "clamp(32px, 5vw, 72px)" } : undefined}>
-        <div className={aside ? "lg:col-span-8" : undefined} style={{ maxWidth: "68ch" }}>
-          {eyebrow && <p className="t-eyebrow" style={{ marginBottom: 14 }}>{eyebrow}</p>}
-          {title && <h2 className="t-h2" style={{ marginBottom: 28 }}>{title}</h2>}
-          {children}
-        </div>
-        {aside && (
+  const kicker = eyebrow && <p className="t-eyebrow" style={{ marginBottom: 14 }}>{eyebrow}</p>;
+
+  if (aside) {
+    return (
+      <Reveal as="section" style={{ marginTop: "clamp(72px, 10vw, 128px)" }}>
+        <div className="grid grid-cols-1 lg:grid-cols-12" style={{ gap: "clamp(32px, 5vw, 72px)" }}>
+          <div className="lg:col-span-8" style={{ maxWidth: "68ch" }}>
+            {kicker}
+            {title && <h2 className="t-h2" style={{ marginBottom: 28 }}>{title}</h2>}
+            {children}
+          </div>
           <aside className="lg:col-span-4 lg:sticky lg:top-8" style={{ alignSelf: "start" }}>
             {aside}
           </aside>
-        )}
+        </div>
+      </Reveal>
+    );
+  }
+
+  return (
+    <Reveal as="section" style={{ marginTop: "clamp(72px, 10vw, 128px)" }}>
+      {kicker}
+      <div
+        className={title ? "grid min-[900px]:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]" : undefined}
+        style={{ columnGap: "clamp(40px, 5vw, 80px)", rowGap: 28 }}
+      >
+        {title && <h2 className="t-h2">{title}</h2>}
+        {/* The small offset lines the first line of text up with the heading's */}
+        <div className={title ? "min-[900px]:pt-2" : undefined}>{children}</div>
       </div>
     </Reveal>
   );

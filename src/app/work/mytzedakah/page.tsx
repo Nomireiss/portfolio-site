@@ -65,7 +65,7 @@ export default function MyTzedakahPage() {
       </Wide>
 
       {/* 03 P2P */}
-      <Section eyebrow="03" title={<>Peer-to-peer fundraising:<br />turning donors into campaigners.</>}>
+      <Section eyebrow="03" title={<><span className="whitespace-nowrap">Peer-to-peer</span> fundraising:<br />turning donors into campaigners.</>}>
         <P>
           I designed the P2P campaign builder, a flow that lets any user create a fundraising campaign in support of one or more charities, customize the campaign&rsquo;s narrative, and share it via a generated link. Recipients of the link land on a campaign page anchored around the campaigner&rsquo;s story, with a clear path to give.
         </P>
@@ -82,7 +82,7 @@ export default function MyTzedakahPage() {
       </Wide>
 
       {/* 04 B2B */}
-      <Section eyebrow="04" title={<>The B2B white-label platform:<br />one engine, many brands.</>}>
+      <Section eyebrow="04" title={<>The B2B <span className="whitespace-nowrap">white-label</span> platform:<br />one engine, many brands.</>}>
         <P>
           I designed a white-label system that lets partner organizations deploy their own branded donation experiences on top of MyTzedakah&rsquo;s underlying infrastructure. Organizations get visual customization (brand colors, typography, logo, hero imagery) without forking the underlying flows that handle payments, recurring giving, tax receipts, and reporting.
         </P>

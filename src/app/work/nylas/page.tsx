@@ -29,9 +29,9 @@ export default function NylasPage() {
 
       {/* The problem */}
       <Reveal as="section" style={{ marginTop: "clamp(72px, 10vw, 128px)" }}>
-        <h2 className="t-h2" style={{ marginBottom: 28 }}>The problem behind<br />the dashboard.</h2>
         <div className="nylas-problem">
           <div>
+            <h2 className="t-h2" style={{ marginBottom: 28 }}>The problem behind<br />the dashboard.</h2>
             <P>
               Nylas sells developer infrastructure for email, calendar, and contacts. The product is powerful, but the path from sign-up to a production-ready integration was costing the company customers, and we could see it in the funnel.
             </P>
@@ -65,7 +65,7 @@ export default function NylasPage() {
       </Section>
 
       {/* 01 */}
-      <Section eyebrow="01" title={<>Rebuilding the dashboard<br />from Sandbox to post-purchase.</>}>
+      <Section eyebrow="01" title={<>Rebuilding the dashboard<br />from Sandbox to <span className="whitespace-nowrap">post-purchase.</span></>}>
         <P>
           I led a full redesign of the dashboard experience, from a developer&rsquo;s first sign-up through purchase and beyond. The work covered:
         </P>

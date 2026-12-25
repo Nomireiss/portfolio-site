@@ -1,7 +1,7 @@
 /* The Nylas case study's "The problem behind the dashboard." section only */
 .nylas-problem { display: grid; gap: 40px; }
 @media (min-width: 900px) {
-  .nylas-problem { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 5vw, 80px); align-items: center; }
+  .nylas-problem { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 5vw, 80px); align-items: center; }
 }
 
 .nylas-drawing {
@@ -45,8 +45,5 @@
 /* Tailwind also has a .hidden class (display: none); here the name means the dotted line behind a layer */
 .nylas-drawing .hidden { display: inline; }
 
-/* A little smaller than its column, to match the SeeTree drawing. Phones keep the full width. */
+/* This section has a lot of text, so the text gets the wider column and the drawing fills the narrower one */
 .nylas-problem .nylas-drawing { max-width: 560px; justify-self: center; }
-@media (min-width: 900px) {
-  .nylas-problem .nylas-drawing { width: 86%; justify-self: end; }
-}
