@@ -1,5 +1,6 @@
 import { CaseMain, CaseHeader, Section, Wide, P, Bullets, Bullet, SideNote, MoreWork } from "@/components/case";
 import { Frag, FragFigure, Evidence } from "@/components/Fragment";
+import LoopVideo from "@/components/LoopVideo";
 
 const T = "seetree" as const;
 
@@ -27,7 +28,17 @@ export default function SeeTreePage() {
       </Wide>
 
       {/* The problem */}
-      <Section title="The problem.">
+      <Section
+        title="The problem."
+        aside={
+          <LoopVideo
+            src="/work/web/seetree-forests.mp4"
+            poster="/work/web/seetree-forests-poster.webp"
+            label="Aerial footage of a forested valley, crop rows, an orchard and an oil palm plantation"
+            className="aspect-video lg:aspect-[5/7]"
+          />
+        }
+      >
         <P>
           SeeTree gives farmers individual tree-level intelligence: drone imagery, sensor data, ground observations, and ML-driven health analysis, all stitched into a per-tree &ldquo;medical file.&rdquo; The technology was powerful. The product experience was struggling to keep up with the company&rsquo;s growth.
         </P>
