@@ -269,7 +269,7 @@ export default function CommandPalette() {
                       style={{
                         display: "flex", alignItems: "center", justifyContent: "space-between",
                         padding: "9px 20px",
-                        backgroundColor: isActive ? (item.isEasterEgg ? "#1C1C1C" : "#FCFBF9") : "transparent",
+                        backgroundColor: isActive ? (item.isEasterEgg ? "#1C1C1C" : "var(--ground)") : "transparent",
                         cursor: item.isEasterEgg ? "default" : "pointer",
                         transition: "background-color 0.1s ease",
                       }}

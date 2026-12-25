@@ -16,7 +16,7 @@ export default function AboutPage() {
   return (
     <>
 
-      <main style={{ backgroundColor: "#FCFBF9", minHeight: "100vh" }}>
+      <main style={{ backgroundColor: "var(--ground)", minHeight: "100vh" }}>
         <div style={{ maxWidth: "1280px", margin: "0 auto", paddingLeft: pad, paddingRight: pad }}>
 
           {/* Back */}
@@ -83,7 +83,7 @@ export default function AboutPage() {
                     fontFamily: INTER,
                     fontSize: "0.95rem",
                     fontWeight: 500,
-                    color: "#FCFBF9",
+                    color: "var(--ground)",
                     textDecoration: "none",
                     transition: "all 0.2s ease",
                   }}

@@ -57,7 +57,7 @@ function ImagePlaceholder({ label, aspectRatio = "16/9" }: { label?: string; asp
     <div style={{
       width: "100%",
       aspectRatio,
-      background: "#FCFBF9",
+      background: "var(--ground)",
       borderRadius: "10px",
       display: "flex",
       alignItems: "center",
@@ -117,7 +117,7 @@ export default function ShyMamaPage() {
   return (
     <>
 
-      <main style={{ backgroundColor: "#FCFBF9", minHeight: "100vh" }}>
+      <main style={{ backgroundColor: "var(--ground)", minHeight: "100vh" }}>
         <div style={{ maxWidth: "1440px", margin: "0 auto", paddingLeft: pad, paddingRight: pad }}>
 
           {/* Back */}
@@ -230,7 +230,7 @@ export default function ShyMamaPage() {
                 </BulletItem>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginTop: "12px" }}>
                   {["Ergonomic Audit: Thumb Zone Map", "Subscription Flow: Checkout Redesign"].map(l => (
-                    <div key={l} style={{ aspectRatio: "4/3", background: "#FCFBF9", borderRadius: "10px", border: "1px solid #EAE8E2", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <div key={l} style={{ aspectRatio: "4/3", background: "var(--ground)", borderRadius: "10px", border: "1px solid #EAE8E2", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       <span style={{ fontFamily: INTER, fontSize: "0.65rem", color: "#6E6A64", textAlign: "center", padding: "0 12px" }}>{l}</span>
                     </div>
                   ))}

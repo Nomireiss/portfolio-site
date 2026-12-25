@@ -10,7 +10,7 @@
 */
 :root {
   /* Surfaces */
-  --ground: #FCFBF9;
+  --ground: #FEFEFE;
   --hairline: #EAE8E2;
 
   /* Text */
@@ -26,7 +26,7 @@
   --link-hover: var(--brand-accent);
 
   /* Image containers: one warm cream on every page */
-  --field: #F5F2EC;
+  --field: #F9F7F3;
 
   /* Dark panels */
   --panel: #141414;
@@ -313,6 +313,15 @@
 .figure-bleed > .inner { max-width: var(--max); margin: 0 auto; }
 
 @media (max-width: 640px) { .frag-grid { grid-template-columns: 1fr !important; } }
+
+/* Homepage hero: copy on the left, gradient blob on the right; stacked on phones */
+.hero-grid { display: grid; gap: 32px; }
+.hero-blob { display: block; width: min(100%, 340px); aspect-ratio: 1; margin: 0 auto; pointer-events: none; }
+@media (min-width: 768px) {
+  .hero-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+  .hero-grid > :first-child { position: relative; z-index: 1; }
+  .hero-blob { width: 128%; margin: -72px -14%; }
+}
 
 /* Section reveal (interaction 4) */
 .reveal { opacity: 0; transform: translateY(8px); transition: opacity 280ms var(--ease), transform 280ms var(--ease); }

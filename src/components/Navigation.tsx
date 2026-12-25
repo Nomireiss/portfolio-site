@@ -16,7 +16,7 @@ export default function Navigation() {
   return (
     <header>
       <div className="container-site flex items-center justify-between" style={{ height: 72 }}>
-        <Link href="/" className="link-quiet" style={{ color: "var(--text)", fontWeight: 500, fontSize: "0.875rem" }}>
+        <Link href="/" className="link-quiet" style={{ color: "var(--text)", fontWeight: 600, fontSize: "clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem)", letterSpacing: "-0.02em", lineHeight: 1.2, whiteSpace: "nowrap" }}>
           Nomi Reiss
         </Link>
         <nav aria-label="Primary">
