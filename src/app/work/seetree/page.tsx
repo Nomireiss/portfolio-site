@@ -1,6 +1,7 @@
 import { CaseMain, CaseHeader, Section, Wide, P, Bullets, Bullet, SideNote, MoreWork } from "@/components/case";
 import { Frag, FragFigure, Evidence } from "@/components/Fragment";
-import LoopVideo from "@/components/LoopVideo";
+import Reveal from "@/components/Reveal";
+import SeeTreeDrawing from "@/components/SeeTreeDrawing";
 
 const T = "seetree" as const;
 
@@ -28,27 +29,23 @@ export default function SeeTreePage() {
       </Wide>
 
       {/* The problem */}
-      <Section
-        title="The problem."
-        aside={
-          <LoopVideo
-            src="/work/web/seetree-forests.mp4"
-            poster="/work/web/seetree-forests-poster.webp"
-            label="Aerial footage of a forested valley, crop rows, an orchard and an oil palm plantation"
-            className="aspect-video lg:aspect-[5/7]"
-          />
-        }
-      >
-        <P>
-          SeeTree gives farmers individual tree-level intelligence: drone imagery, sensor data, ground observations, and ML-driven health analysis, all stitched into a per-tree &ldquo;medical file.&rdquo; The technology was powerful. The product experience was struggling to keep up with the company&rsquo;s growth.
-        </P>
-        <P>
-          By the time I joined, SeeTree&rsquo;s customer base had expanded well beyond its original citrus-grower roots. Each new vertical (nuts, coffee, oil palm, forestry) brought different workflows, different user populations, different reporting requirements, and different field conditions. The product was being asked to serve all of them, but the design wasn&rsquo;t built for that kind of range. Components had drifted, mobile and desktop didn&rsquo;t share a system, and onboarding a new sector meant rebuilding rather than configuring.
-        </P>
-        <P strong>
-          This is the classic agritech scaling problem: you have one technology platform, but the product needs to feel native in radically different industries.
-        </P>
-      </Section>
+      <Reveal as="section" style={{ marginTop: "clamp(72px, 10vw, 128px)" }}>
+        <h2 className="t-h2" style={{ marginBottom: 28 }}>The problem.</h2>
+        <div className="seetree-problem">
+          <div>
+            <P>
+              SeeTree gives farmers individual tree-level intelligence: drone imagery, sensor data, ground observations, and ML-driven health analysis, all stitched into a per-tree &ldquo;medical file.&rdquo; The technology was powerful. The product experience was struggling to keep up with the company&rsquo;s growth.
+            </P>
+            <P>
+              By the time I joined, SeeTree&rsquo;s customer base had expanded well beyond its original citrus-grower roots. Each new vertical (nuts, coffee, oil palm, forestry) brought different workflows, different user populations, different reporting requirements, and different field conditions. The product was being asked to serve all of them, but the design wasn&rsquo;t built for that kind of range. Components had drifted, mobile and desktop didn&rsquo;t share a system, and onboarding a new sector meant rebuilding rather than configuring.
+            </P>
+            <P strong>
+              This is the classic agritech scaling problem: you have one technology platform, but the product needs to feel native in radically different industries.
+            </P>
+          </div>
+          <SeeTreeDrawing />
+        </div>
+      </Reveal>
 
       {/* My role */}
       <Section

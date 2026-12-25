@@ -1,0 +1,50 @@
+/* The SeeTree case study's "The problem." section only */
+.seetree-problem { display: grid; gap: 40px; }
+@media (min-width: 900px) {
+  .seetree-problem { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 5vw, 80px); align-items: center; }
+}
+
+.seetree-drawing {
+  --ink: #17161a; --soft: #66636c; --line: #8b8893; --pale: #c4c2ca; --hot: #d8169b; --paper: var(--ground);
+  display: block; width: 100%; height: auto; font-family: inherit;
+}
+.seetree-drawing path, .seetree-drawing circle { fill: none; stroke: var(--line); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.seetree-drawing .grid path { stroke: var(--ink); stroke-width: 1; opacity: .035; }
+.seetree-drawing .plane, .seetree-drawing .node { fill: var(--paper); }
+.seetree-drawing .mesh { stroke: var(--ink); stroke-width: 1; opacity: .09; }
+.seetree-drawing .rule { stroke: var(--pale); stroke-width: 1.5; }
+.seetree-drawing .thread { stroke: var(--hot); stroke-width: 2.8; }
+.seetree-drawing .hidden { stroke: var(--hot); stroke-dasharray: 1 8; opacity: .7; }
+.seetree-drawing .dot { fill: var(--hot); }
+.seetree-drawing .tree { fill: #fbe3f3; stroke: var(--hot); stroke-width: 2.6; }
+.seetree-drawing .node.hot, .seetree-drawing .crop.hot * { stroke: var(--hot); }
+.seetree-drawing .crop.hot * { stroke-width: 2.6; }
+.seetree-drawing .stub { stroke: var(--pale); stroke-width: 2; stroke-dasharray: 9 10; }
+.seetree-drawing .stop { stroke: var(--pale); stroke-width: 2; }
+.seetree-drawing text { fill: var(--ink); font-size: 34px; font-weight: 400; letter-spacing: -.012em; }
+.seetree-drawing .label { fill: var(--soft); }
+.seetree-drawing .name { text-anchor: middle; }
+.seetree-drawing text.hot { fill: var(--hot); font-weight: 500; }
+
+/* Plays once. Without JavaScript, or with reduced motion, the finished drawing shows. */
+@media (prefers-reduced-motion: no-preference) {
+  .seetree-drawing.will-draw .thread { stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: butt; }
+  .seetree-drawing.will-draw :is(.hidden, .node.hot, .dot, .stub, .stop, .crop.hot, .name.hot) { opacity: 0; }
+  .seetree-drawing.is-drawing .thread { animation: std-draw .4s linear var(--d, 0s) forwards; }
+  .seetree-drawing.is-drawing .thread.long { animation-duration: .9s; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  .seetree-drawing.is-drawing :is(.node.hot, .dot, .stub, .stop, .crop.hot) { animation: std-show .35s ease-out var(--d, 0s) forwards; }
+  .seetree-drawing.is-drawing .hidden { animation: std-show-hidden .35s ease-out var(--d, 0s) forwards; }
+  .seetree-drawing.is-drawing .name.hot { animation: std-show .35s ease-out 2.9s forwards; }
+}
+@keyframes std-draw { to { stroke-dashoffset: 0; } }
+@keyframes std-show { to { opacity: 1; } }
+@keyframes std-show-hidden { to { opacity: .7; } }
+
+/* Tailwind also has a .hidden class (display: none); here the name means the dotted line behind each layer */
+.seetree-drawing .hidden { display: inline; }
+
+/* A little smaller than its column. Phones keep the full width so the labels stay readable. */
+.seetree-problem .seetree-drawing { max-width: 560px; justify-self: center; }
+@media (min-width: 900px) {
+  .seetree-problem .seetree-drawing { width: 86%; justify-self: end; }
+}
