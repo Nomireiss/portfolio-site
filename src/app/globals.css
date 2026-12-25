@@ -316,10 +316,14 @@
 
 /* Homepage hero: copy on the left, gradient blob on the right; stacked on phones */
 .hero-grid { display: grid; gap: 24px; }
+/* Text stays in front when the blob is dragged across the page */
+.hero-grid > :first-child, .above-blob { position: relative; z-index: 1; }
 .hero-blob { display: block; width: min(100%, 280px); aspect-ratio: 1; margin: -20px auto; pointer-events: none; }
+/* pan-y keeps vertical page scrolling working when a touch starts on the blob */
+.hero-blob-hit { position: absolute; inset: 25%; border-radius: 50%; pointer-events: auto; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; }
+@media (prefers-reduced-motion: reduce) { .hero-blob-hit { cursor: auto; } }
 @media (min-width: 768px) {
   .hero-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px; align-items: center; }
-  .hero-grid > :first-child { position: relative; z-index: 1; }
   .hero-blob { width: 116%; margin: -80px -8%; }
 }
 
